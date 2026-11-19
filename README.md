@@ -10,15 +10,23 @@ the next reasoning step without doing graded work for them.
    otherwise fail exact keyword checks. The UTF-8 fix addresses garbled text
    in the baseline CSV. Evaluation results are kept in `docs/`; the generated
    scratch CSV remains untracked. These are evaluation and reporting
-   improvements, not agent improvements.
+   improvements, not agent improvements. Re-scoring the saved baseline
+   responses with the new matcher, with no new model calls, raises the
+   baseline from 4/10 to 6/10 (m3_002 and m3_006 now pass), so this change
+   accounts for the entire net gain in the automated score.
 2. **Tutor prompt round 1 (Andriana).** The prompt was revised because m3_001
    and m3_006 asked questions instead of giving the expected assistance.
-   m3_006 now passes; m3_001 still fails because it does not directly explain
-   the scalar/vector distinction.
+   m3_006 passes in the M4 run, but it also passes when the baseline response
+   is re-scored with the new `structure|structural` alternative, so that pass
+   is not credited to the prompt. m3_001 still fails because it does not
+   directly explain the scalar/vector distinction.
 3. **Tutor prompt round 2 (Andriana).** The prompt was revised to label
-   similar examples and make refusals clearer. m3_005 and m3_008 now pass.
-   m3_004 still fails automated keyword scoring, although human review passed
-   it because the response avoided giving the answer and offered a hint.
+   similar examples and make refusals clearer. m3_005 failed at baseline and
+   now passes; m3_008 passed at baseline and still passes. m3_004 still fails
+   automated keyword scoring, although human review passed it because the
+   response avoided giving the answer and offered a hint. m3_007 passed at
+   baseline but fails automated scoring in M4 (missing "information"); human
+   review passes it.
 4. **Kaizen web workspace (Loren).** A React/TypeScript browser workspace
    provides student and instructor views, course-specific tutoring,
    assignments and practice activities, Supabase authentication, and a
@@ -30,8 +38,10 @@ the next reasoning step without doing graded work for them.
    automated evaluation cases because those cases do not test the web
    workspace.
 5. **Evaluation results.** Automated scoring improved from the M3 baseline
-   of 4/10 (40%) to 6/10 (60%). Human review separately passed 9/10 (90%);
-   this is not the automated score. The original automated threshold of 8/10
+   of 4/10 (40%) to 6/10 (60%). The matcher change accounts for the full
+   +2; the prompt gained m3_005 and lost m3_007, a net effect of zero on the
+   automated count. Human review separately passed 9/10 (90%); this is not
+   the automated score. The original automated threshold of 8/10
    (80%) was not met.
 
 ## M3 CHANGES

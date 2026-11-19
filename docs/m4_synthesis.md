@@ -28,7 +28,9 @@ reviews after the second prompt round, but does not establish learning or
 independent task success.
 
 Automated scoring rose from the M3 baseline of 4/10 (40%) to 6/10 (60%) on
-M4, a 20-point improvement but below the original 8/10 (80%) threshold.
+M4, a 20-point improvement but below the original 8/10 (80%) threshold. The
+matcher change accounts for the whole increase; the prompt gained m3_005 and
+lost m3_007, a net effect of zero.
 Human review passed 9/10 (90%), numerically exceeding 80%, but is a separate
 response-quality evaluation; it neither replaces the unmet automated
 threshold nor measures student satisfaction.

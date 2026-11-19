@@ -3,7 +3,9 @@ need for accessible STEM help that follows instructor policies, and M4 shows
 improvement, but reliability and core usability still need work.
 
 The M3 automated baseline was 4/10 (40%); M4 reached 6/10 (60%), a
-20-percentage-point improvement. The original automated target was 8/10
+20-percentage-point improvement that comes from the revised keyword matcher;
+the tutor prompt gained m3_005 and lost m3_007, a net effect of zero. The
+original automated target was 8/10
 (80%), so it was not met. Human review separately passed 9/10 (90%). The
 CSV confirms human review failed m3_001 and passed m3_003, m3_004, and m3_007
 despite their automated keyword failures. Keyword scoring missed three

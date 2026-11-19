@@ -2,19 +2,34 @@
 
 ## Source note
 
-The original M2 Business Model Canvas was not found in the repository's
-tracked files or history. Section 3 of the supplied prompt contains a
-retrieval instruction but not the original canvas. This proposed M4 canvas
-uses the explicit M4 information and the financial assumptions in
-[`m3_cost_and_sustainability.md`](./m3_cost_and_sustainability.md). The change
-notes describe M4-supported updates; without the M2 source, they are not a
-complete block-by-block comparison. No unverified M2 assumptions are invented.
+The M2 canvas is section 2.3 of the M2 report (`InstructAI1_M2`). The table
+below compares it with this M4 canvas block by block. The block sections that
+follow give the full M4 content, and a bold note marks each block that changed
+significantly. Changes are tied to M4 evaluation and user-testing findings.
+Financial figures come from
+[`m3_cost_and_sustainability.md`](./m3_cost_and_sustainability.md) and are
+planning estimates, not measured spending.
+
+## M2 to M4 comparison
+
+| Block | M2 canvas (summary) | M4 status and reason |
+|---|---|---|
+| Customer Segments | Three segments: STEM students (first-touch users), instructors (the actual buyer who configures and approves use), and institutions needing governed, auditable AI. | **Unchanged in substance.** M2 already named instructors and institutions. M4 added one instructor-perspective session, which is early support for the instructor role. It does not validate a paying buyer. |
+| Value Propositions | Teachers: tracking each student's thought process and getting data from it. Students: test preparation and guided help matched to the teacher's expectations. Institutions: cheaper BYOM, privacy, and class data to judge the curriculum. | **Changed.** Testers valued course-organized conversations, similar examples and practice. They also asked for direct concept explanations (Tester 1), a clear reason when an answer is withheld (Tester 2) and privacy transparency (Tester 3). The analytics claim is currently backed only by demonstration data, and the 'cheaper BYOM' claim was not tested. |
+| Channels | School district packages, installation inside platforms such as LON-CAPA, and a board exam guide in a state package. | **Changed.** M4 channels are the Kaizen web app, university pilots, instructor recommendation and possible Canvas or LMS integration. Tester 2 found the layout familiar from Canvas, and the instructor tester framed Kaizen as a supplement to Canvas. District packages and board-exam channels are not supported by M4 evidence and are deferred. |
+| Customer Relationships | Students self-serve once an instructor configures the course. Instructors get guided setup and return for the misconception analytics dashboard. | **Changed.** Students need clear tutoring limits, data transparency and conversation continuity across devices (Testers 2 to 4). The instructor tester wanted consistent policies and analytics that reflect learning, not conversation volume. The dashboard currently uses demonstration data, so the retention loop in M2 is not yet real. |
+| Revenue Streams | Per-student or per-course usage tiers, institutional licensing at $20 to $40 per student per year, add-ons, optional data-insights reporting, and grant funding. | **Unchanged.** M4 produced no willingness-to-pay or pricing evidence, so the model and the $20 to $40 planning range remain unvalidated assumptions. |
+| Key Resources | Multimodal LLM access (BYOM), MCP tools, instructor persona settings, handwritten-work image processing, and instructor course materials as retrieval data. | **Changed.** The Kaizen web workspace, Supabase authentication and Vercel hosting are now real resources. Image analysis is not: Tester 5 found that uploads are not interpreted, and uploaded image contents are not sent to the tutoring model. The M2 handwritten-work resource is therefore still a goal. |
+| Key Activities | Gathering configuration data, maintaining per-instructor guidelines, injection protection, guided assistance, and tuning when to stop the help loop. | **Changed.** M4 added running the ten-case evaluation, iterating the tutor prompt, and fixing evaluation measurement. The evaluation showed concept explanations (m3_001) and refusal wording (m3_004) as the main remaining behaviors to improve. |
+| Key Partners | Universities, professors, academic centers, standardized testing and prep, board exams, K-12, and individual students. | **Changed (narrowed).** The scope-down keeps universities, instructors and digital-education specialists, and adds technical dependencies (NRP, Supabase, Vercel). Testing, board-exam and K-12 partners are not supported by M4 evidence. LMS integration is a future option. |
+| Cost Structure | Usage-scaled model, storage and logging costs; fixed costs for development, course setup, safety and FERPA review, and maintenance. | **Changed (small).** Hosting, database and authentication are added. The two-call Planner and Tutor flow, at an estimated $0.01 per request, is a scaling risk. The estimates are planning figures, not measured spending. |
 
 ## Customer Segments
 
-**(Changed: The M4 notes include a completed instructor-perspective
-evaluation, making instructors and digital education stakeholders explicit
-in the evaluation; this does not establish paying customers.)**
+**(Unchanged in substance: the M2 canvas already named students,
+instructors, and institutions. M4 added one instructor-perspective session,
+which is early support for the instructor role but does not establish a paying
+customer.)**
 
 - Undergraduate STEM students are the primary end users.
 - University instructors may configure and manage course policies.
