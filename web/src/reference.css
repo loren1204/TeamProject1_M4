@@ -1,0 +1,514 @@
+/* Reference-led draft. Raster artwork is cropped directly from user references;
+   all controls and content remain live HTML. No generated replacement artwork. */
+:root{--reference-blue:#003fd2;--reference-deep:#103bac;--reference-sky:#c4dfff;--reference-yellow:#fff88d;--accent:#0346dc;--line:#dce9fb;font-size:16px;color:#111827;background:#c4dfff}
+
+body{background:#c4dfff;color:#151b26}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
+button:disabled{opacity:.52}
+h1,h2,h3{color:inherit}
+.application{background:#c4dfff;min-height:100dvh}
+.reference-logo{display:block;width:100%;height:auto;object-fit:contain}
+.reference-icon{display:inline-block;object-fit:contain;flex-shrink:0}
+.sidebar{width:230px;padding:22px 14px 12px;background:linear-gradient(105deg,#0b78f2 0%,#0f3fb7 87%);border:0;color:white;box-shadow:4px 0 16px #16365b21;backdrop-filter:none;overflow:hidden}
+.brand{display:block;padding:0;margin:0 0 22px;color:white}
+.brand .reference-logo{width:188px;max-width:100%;margin:auto}
+.workspace-chip{padding:8px;gap:8px;border:0;border-radius:15px;background:#fff;color:#003bc6;min-height:58px;box-shadow:none}
+.workspace-icon{padding:0;width:40px;height:42px;background:none!important;border-radius:9px;overflow:hidden}
+.workspace-icon .reference-icon{width:40px;height:42px}
+.workspace-chip b{font-size:12px;line-height:1.35}
+.workspace-chip div>span{display:none}
+.workspace-chip>svg{display:none}
+.nav-heading{color:#fff;font-size:11px;letter-spacing:.2px;margin:34px 0 14px;font-weight:600}
+.nav-item{color:white!important;gap:12px;min-height:45px;padding:7px 12px;border-radius:13px;margin:5px 0;position:relative;z-index:1;font-size:14px}
+.nav-item>svg{color:white}
+.reference-nav-icon{width:29px;height:31px;object-fit:contain;flex-shrink:0}
+.nav-item:hover{background:#ffffff1c;color:white!important}
+.student .nav-item.active,.instructor .nav-item.active{background:linear-gradient(#fff,#fff7a3);color:#003dd0!important;box-shadow:0 3px 8px #00307a12}
+.nav-item.active>svg{color:#003dd0}
+.nav-item .badge,.nav-item small{color:inherit;background:#ffffff1f;border:0;font-size:10px}
+.nav-item.active .badge{background:#fff;color:#003dd0}
+.reference-sidebar-art{position:absolute;width:100%;height:auto;left:0;bottom:0;z-index:0;pointer-events:none}
+.sidebar-lower{position:relative;margin-top:auto;z-index:2;padding-top:120px}
+.reasoning-note{display:none}
+.sidebar-help{color:#fff;font-size:11px;background:#0a3caaab;border-radius:8px;padding:9px;backdrop-filter:blur(8px)}
+.sidebar-help>svg{color:white}
+.sidebar-user{color:#003cb3;background:#fffffff0;border:0;border-radius:12px;padding:9px 6px;margin-top:10px}
+.sidebar-user b{font-size:12px}
+.sidebar-user div>span{font-size:10px;color:#4e6380}
+.sidebar-user .avatar{width:31px;height:31px;font-size:11px}
+.sidebar-user .icon-button{color:#003cb3}
+.app-main{margin-left:230px}
+.topbar{height:80px;padding:0 28px;background:#fff;border:0;backdrop-filter:none;box-shadow:none}
+.header-breadcrumb{font-size:13px;color:#59616e}
+.header-breadcrumb b{color:#111}
+.top-controls .badge{background:#0645d9;color:#fff;border:0;border-radius:20px;padding:5px 15px;font-size:12px}
+.semester{color:#111;font-size:12px;font-weight:600}
+.top-controls .avatar{background:linear-gradient(120deg,#1575f2,#073fba);color:white;border:0}
+.demo-strip{background:#d4e6ff;color:#3e5d8b;padding:7px 28px;font-size:11px;min-height:30px;border:0}
+.demo-strip button{font-size:11px;color:#1646b2}
+.workspace{padding:26px 28px 36px;min-height:calc(100dvh - 140px)}
+.dashboard-view{background-image:linear-gradient(90deg,#c4dfff 32%,#c4dfff00 70%),linear-gradient(0deg,#c4dfff 55%,#c4dfff00),url('/assets/reference/workspace-texture.png');background-size:100% 100%,100% 100%,100% 350px;background-repeat:no-repeat}
+.heading .kicker,.heading-kicker,.kicker{color:#171e30}
+.heading h1,h1{font-size:30px;line-height:1.22;letter-spacing:-.5px;font-weight:650;color:#0039c9}
+.heading>p{font-size:16px;color:#1e2634}
+.reference-dashboard{display:grid;grid-template-columns:205px minmax(300px,1fr) 270px;gap:26px;align-items:start;margin-top:26px}
+.reference-metrics{display:flex;flex-direction:column;gap:20px;background:#a9d2ffbf;padding:20px 16px;border-radius:20px 20px 0 0;box-shadow:8px 0 20px #456d9b16;margin:0}
+.card{background:#fff;border:1px solid #e4edfc;border-radius:17px;box-shadow:0 8px 18px #19344d13;backdrop-filter:none;padding:22px}
+.reference-metrics .metric{background:#f8fbff;border:0;box-shadow:none;padding:20px 16px;min-height:135px;border-radius:17px}
+.metric>div:first-child span{font-size:12px;line-height:1.4;color:#526680}
+.metric>div:first-child{gap:8px}
+.metric>div:first-child svg{width:16px;height:16px;background:#e9f0ff;border-radius:5px;color:#1557e6;padding:3px;box-sizing:content-box}
+.metric strong{font-size:32px;color:#182232;margin:17px 0 7px}
+.metric p{font-size:11px;color:#63738c;line-height:1.5;margin:0}
+.reference-desk{min-width:0;display:flex;flex-direction:column;gap:25px}
+.reference-paper{background:white;border-radius:0;border:0;box-shadow:8px 12px 15px #20344e3b;overflow:hidden;padding:0}
+.paper-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;padding:12px 20px;background:#fff98b;color:#111;font-size:17px;font-weight:650;letter-spacing:0}
+.paper-heading h2{font-size:17px;letter-spacing:0;margin:0;color:#111}
+.paper-heading .text-link{color:#1743ad!important;font-size:12px}
+.notes-card textarea{width:100%;min-height:244px;border:0;background:white;padding:24px 27px 10px;resize:vertical;color:#172335;font-size:14px;line-height:1.8;border-radius:0;display:block;outline-offset:-4px;white-space:pre-wrap}
+.notes-card textarea::placeholder{color:#536171}
+.notes-meta{display:block;padding:9px 20px 15px;font-size:11px;color:#6e7b8d}
+.desk-assignments{padding-bottom:8px}
+.desk-assignments .latest-assignment{margin:12px 10px;padding:18px 15px;box-shadow:0 3px 10px #365e9c0d;border-radius:10px}
+.latest-assignment h3{font-size:17px;margin:14px 0 8px;color:#182336}
+.latest-assignment p{font-size:13px;line-height:1.6;color:#61718c}
+.assignment-top{gap:8px}
+.course-tag{font-size:10px;letter-spacing:1px}
+.assignment-top .badge{font-size:10px}
+.assignment-bottom{gap:10px;flex-wrap:wrap}
+.assignment-bottom>span{font-size:12px}
+.assignment-bottom .badge{font-size:11px}
+.text-link{font-size:13px}
+.reference-dashboard-aside{display:flex;flex-direction:column;gap:25px;min-width:0}
+.reference-continue{display:grid;grid-template-columns:62px 1fr 38px;align-items:center;gap:12px;padding:23px 18px;box-shadow:none;border:0;border-radius:24px}
+.reference-continue>.reference-icon{width:62px;height:78px;object-fit:contain}
+.reference-continue h2{font-size:19px;line-height:1.3;color:#003ed7;margin-bottom:9px}
+.reference-continue p{font-size:17px;color:#121926;margin:0}
+.reference-continue button{border:0;background:transparent;padding:0;width:38px;height:40px}
+.reference-continue button .reference-icon{width:38px;height:40px}
+.reference-continue .progress{grid-column:1/-1;width:90%;height:3px;justify-self:center;margin-top:5px;background:#e4ebf6}
+.progress>span{background:#174adf}
+.study-goal{background:linear-gradient(145deg,#fff 30%,#fff5a5);border:0;border-radius:24px;box-shadow:none;padding:24px 22px;text-align:center}
+.study-goal .section-title{margin-bottom:18px;align-items:center}
+.study-goal .section-title h2{font-size:19px;color:#003dd1}
+.study-goal .section-title svg{color:#0345dc}
+.goal-ring{width:174px;height:174px;margin:0 auto 17px}
+.goal-ring b{font-size:34px;font-weight:500;color:#111}
+.goal-ring span{font-size:11px}
+.study-goal>p{color:#111;font-size:13px;line-height:1.55;margin-bottom:10px}
+.study-goal>.badge{background:#0645d9;color:white;border:0;border-radius:20px;font-size:11px;padding:6px 12px}
+.goal-simulation{font-size:10px;display:block;color:#586376;margin-top:9px}
+.recent-card{padding:20px 17px;background:#ffffffd9}
+.recent-card .section-title h2{font-size:17px}
+.timeline b{font-size:12px}
+.timeline small{font-size:11px}
+.reference-practice .recommendations{padding:16px;grid-template-columns:1fr 1fr;gap:14px}
+.reference-practice .recommendations>.card{padding:17px 13px;border-radius:10px;box-shadow:none;background:#f7faff}
+.recommendations h3{font-size:14px;color:#183a8a}
+.recommendations p{font-size:12px}
+.app-main>footer{padding:14px 28px;font-size:11px;background:#d7e7ff;color:#41577a;border:0}
+.btn{border-radius:10px;font-size:14px}
+.btn.primary,.send{background:linear-gradient(110deg,#1175ef,#0e38aa);border:0;color:#fff;box-shadow:0 7px 14px #1c314331}
+.reference-icon,.reference-logo,.reference-nav-icon{image-rendering:auto}
+.modal{background:white}
+.badge.amber{background:#fff8ab;color:#6e5500;border:1px solid #f3df63}
+
+/* Tutoring workspace: preserve reference columns, white panels and sky-blue bubbles. */
+.tutor-view{padding:12px 16px 24px;background:#c4dfff}
+.tutor-grid{grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start;min-height:calc(100dvh - 150px)}
+.tutor-main{padding:0 0 18px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 12px #293e5d40;min-width:0}
+.tutor-heading{margin:0;padding:18px 20px;background:linear-gradient(110deg,#0e77f0,#1036ab);color:white;align-items:start}
+.tutor-heading h1{font-size:22px;letter-spacing:0;color:#fff;margin:9px 0 12px}
+.breadcrumb-inline{font-size:16px;line-height:1.5;color:#fff;font-weight:650;flex-wrap:wrap}
+.tutor-heading .btn.ghost{color:white;background:#ffffff17}
+.tutor-heading .badge{background:#fff4a4;color:#163f99;border:0}
+.tutor-heading .rule-tooltip{color:#fff;font-size:11px}
+.tutor-heading .rule-tooltip>svg{color:#fff}
+.assignment-context{margin:0;padding:18px 22px;background:#fff;border-radius:0;border:0;box-shadow:none;gap:12px}
+.assignment-context h2{font-size:17px;color:#003dd4}
+.assignment-context p{font-size:14px;color:#1d3f91;line-height:1.55}
+.assignment-context .context-meta{font-size:11px;flex-wrap:wrap}
+.context-eyebrow{font-size:10px}
+.assignment-icon{display:none}
+.chat-top{padding:10px 22px;border-top:5px solid #d1e2ff;margin:0;font-size:12px}
+.agent-connection{margin:0 18px 10px;padding:10px 12px;font-size:12px;gap:4px;background:#f2f6ff;border-color:#dae6ff}
+.agent-connection small{font-size:10px}
+.agent-error{margin:12px 18px;font-size:13px}
+.conversation{margin:0;min-height:320px;max-height:420px;padding:24px 18px 5px;background-image:linear-gradient(0deg,#ffffffef,#ffffff22 62%,#ffffff40),url('/assets/reference/workspace-texture.png');background-position:center;background-size:cover;scrollbar-color:#164acc #dfebff}
+.message{margin-bottom:22px;max-width:85%;align-items:flex-start;gap:0}
+.message-avatar{display:none}
+.message-content{padding:13px 17px;background:#c4dfff;border:0;border-radius:15px;box-shadow:4px 9px 11px #29303b30;min-width:0}
+.message p,.message.student p{font-size:15px;font-weight:500;color:#073ccc;line-height:1.5;white-space:pre-wrap}
+.message-name,.student .message-name{font-size:11px;color:#315bb5;margin-bottom:4px}
+.message-name>span{display:none}
+.message.student{background:none;padding:0;max-width:85%;margin-left:auto;margin-right:0;display:flex;justify-content:flex-end;box-shadow:none}
+.message.student .message-content{background:#c4dfff}
+.source-link{font-size:11px;margin-top:8px}
+.thinking{padding:10px 4px;font-size:12px;color:#315bb5}
+.composer-area{padding:0;margin:0;border:0}
+.tutor-actions{margin:0;padding:10px 18px;background:linear-gradient(100deg,#0e74ed,#133aac);gap:8px;display:grid;grid-template-columns:repeat(4,1fr)}
+.tutor-actions button{font-size:10px;padding:7px 5px;justify-content:center;background:white;border:0;border-radius:20px;color:#1744aa;min-height:32px;gap:4px}
+.tutor-actions button svg{width:12px;height:12px}
+.composer{margin:18px 18px 8px;border:1px solid #d7e4ff;box-shadow:none;border-radius:14px;background:#fff;padding:12px}
+.composer textarea{font-size:15px;color:#0b3cc8;min-height:65px;background:white}
+.composer>div>span{font-size:10px}
+.composer-foot{font-size:10px;padding:0 18px}
+.workflow-toggle{font-size:12px;margin:16px 18px 0}
+.workflow{margin:8px 18px;font-size:12px}
+.work-panel{padding:0 0 18px;background:white;border:0;border-radius:28px;box-shadow:0 10px 12px #293e5d40;overflow:hidden;align-self:start;position:sticky;top:12px}
+.work-heading{padding:20px 22px;background:linear-gradient(110deg,#0b73ef,#1238ad);margin:0;color:white}
+.work-heading h2{font-size:24px;color:white;margin:0;letter-spacing:.1px}
+.work-heading .badge{background:#ffffff24;color:white;border:0;font-size:10px}
+.work-panel>.small{margin:12px 20px;font-size:12px}
+.work-panel>input+.upload-zone,.upload-zone{margin:12px 18px;padding:16px 12px;border-radius:16px;background:#eff8ff;border:1px dashed #91b6ff}
+.upload-zone span{font-size:11px}
+.diagram-preview{margin:12px 18px 5px;border-radius:20px;overflow:hidden;border:1px solid #d9e9ff;background:#d1f5ff}
+.diagram-preview svg{width:100%;height:auto;display:block}
+.file-caption{margin:7px 19px;font-size:11px}
+.use-sample{margin:4px 20px}
+.analysis-heading{margin:20px 18px 8px;padding:13px 14px;background:#c4dfff;border-radius:18px 18px 0 0}
+.analysis-heading h2{font-size:21px;margin:0;color:#111}
+.analysis-heading .badge{font-size:9px}
+.work-panel>.micro{margin:0 18px;padding:0 14px 12px;background:#c4dfff;font-size:10px}
+.feedback-list{margin:0 18px 12px;padding:0 14px 12px;background:#c4dfff;max-height:280px;overflow:auto;border-radius:0 0 20px 20px;scrollbar-color:#003dcd white;scrollbar-width:thin}
+.feedback{background:transparent;border:0;border-bottom:1px solid #a1c5f5;border-radius:0;padding:13px 0;gap:8px}
+.feedback h3{font-size:14px;color:#111;line-height:1.4}
+.feedback p{font-size:12px;color:#152b4c;line-height:1.6}
+.feedback .text-link{font-size:11px}
+.work-panel>.btn{margin:5px 18px;width:calc(100% - 36px);font-size:13px}
+.work-panel>.disclaimer,.work-panel>.muted{margin-left:18px;margin-right:18px}
+.work-panel .analysis-loading{margin:18px}
+.work-panel .work-tip{margin:16px 18px}
+.work-panel .work-tip p{font-size:12px}
+
+/* Auth: exact reference artwork as a continuous left panel. No replacement illustration. */
+.auth-layout{display:grid;grid-template-columns:minmax(340px,47%) minmax(0,1fr);min-height:100dvh;background:#fff;gap:0}
+.auth-brand-panel.reference-login-art{display:block;background:#103dad;padding:0;position:relative;overflow:hidden;box-shadow:6px 0 13px #0003;min-height:100dvh;align-self:stretch}
+.reference-login-art>img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center;inset:0}
+.auth-main{min-height:100dvh;background:white;color:#111;padding:0 30px}
+.auth-top{padding:22px 0 0;text-align:right;color:#111;letter-spacing:1.5px;font-size:12px;line-height:1.6;max-width:390px;margin-left:auto}
+.auth-top span{display:block}
+.auth-form-panel{width:100%;max-width:410px;padding:32px 0 28px;margin:auto}
+.auth-mini-logo{display:none}
+.auth-welcome-icon{width:58px;height:58px;padding:0;border:0;background:transparent;box-shadow:none;border-radius:13px;margin-bottom:25px}
+.auth-welcome-icon>.reference-icon{width:58px;height:58px;filter:drop-shadow(5px 7px 5px #0003);border-radius:13px}
+.auth-form-panel h2{font-size:34px;color:#090909;font-weight:700;letter-spacing:-.6px;margin:0 0 7px;line-height:1.25}
+.auth-subtitle{font-size:16px;color:#111;letter-spacing:1.3px;line-height:1.65;margin-bottom:28px}
+.auth-tabs{border-bottom:3px solid #e2eeff;gap:30px;margin-bottom:21px}
+.auth-tabs button{font-size:15px;letter-spacing:1.2px;padding:0 3px 13px;color:#141414!important}
+.auth-tabs button.active{font-weight:650;color:#101010!important}
+.auth-tabs button.active:after{background:#0646d8;bottom:-3px;height:3px}
+.auth-form>label{font-size:12px;margin-bottom:23px;color:#264078;font-weight:500}
+.auth-form label:has(.auth-input-icon){font-size:12px;line-height:1.2}
+.auth-input-icon{margin-top:6px;height:56px;background:#c4dfff;border:0;border-radius:13px;padding:0;overflow:visible;box-shadow:6px 9px 12px #0003;color:#002fc0;position:relative}
+.auth-input-icon>.reference-icon{height:56px;width:56px;object-fit:cover;border-radius:11px;position:relative;z-index:1;box-shadow:3px 6px 8px #14204436}
+.auth-input-icon input{background:#c4dfff;font-size:16px;min-height:56px;border:0;border-radius:13px;margin:0;padding:13px 12px;color:#10203a}
+.auth-input-icon input::placeholder{color:#45648b;font-size:13px}
+.auth-input-icon button{color:#0038ca;min-width:43px;min-height:44px;padding:7px}
+.auth-input-icon button svg{width:21px;height:21px}
+.auth-input-icon input:focus-visible{outline:none}
+.auth-input-icon:focus-within{outline:3px solid #0046d9;outline-offset:3px;border:0}
+.auth-form-options{gap:12px;margin:0 0 20px;color:#111}
+.auth-form-options>span{font-size:11px;font-weight:650;letter-spacing:.3px;color:#111}
+.auth-form-options>span svg{display:none}
+.auth-form-options .text-link{color:#111!important;letter-spacing:.6px;font-weight:650;font-size:13px}
+.auth-submit{background:linear-gradient(100deg,#0c78f8,#1037aa);border:0;border-radius:13px;min-height:54px;font-size:16px;font-weight:650;letter-spacing:1.4px;box-shadow:6px 9px 12px #0003;color:#fff!important;margin-top:0}
+.auth-error,.auth-success{font-size:13px;border-radius:12px}
+.auth-bottom-note{font-size:10px;color:#71809a;margin-top:25px}
+.auth-footer{font-size:11px;font-weight:650;letter-spacing:1px;color:#111;text-align:center;padding:16px 8px 24px}
+.auth-demo{margin-top:25px;padding:15px;border-radius:12px;background:#f3f7ff;font-size:12px}
+.auth-demo button{font-size:12px}
+.auth-demo small{font-size:10px}
+.auth-service-note{font-size:11px}
+.auth-back{font-size:13px}
+.auth-form>label>input{font-size:15px;background:#c4dfff;border:1px solid #bad5fb;border-radius:12px;min-height:50px}
+.auth-instructor-note{font-size:12px}
+
+@media(min-width:1500px){.sidebar{width:250px}
+.app-main{margin-left:250px}
+.reference-dashboard{grid-template-columns:225px minmax(380px,1fr) 295px;gap:32px}
+.brand .reference-logo{width:205px}
+.reference-metrics .metric{min-height:150px}
+.notes-card textarea{min-height:265px}
+.workspace{padding-left:36px;padding-right:36px}
+.auth-form-panel{max-width:440px}
+.auth-main{padding:0 55px}
+}
+
+@media(max-height:850px) and (min-width:901px){.sidebar{padding-top:13px}
+.brand{margin-bottom:12px}
+.brand .reference-logo{width:160px}
+.workspace-chip{min-height:50px}
+.nav-heading{margin-top:22px;margin-bottom:8px}
+.nav-item{min-height:41px;margin:3px 0}
+.sidebar-lower{padding-top:35px}
+.sidebar-help{display:none}
+.reference-sidebar-art{bottom:0}
+.auth-form-panel{padding-top:18px;padding-bottom:18px}
+.auth-welcome-icon{margin-bottom:20px}
+.auth-form-panel h2{font-size:32px}
+.auth-subtitle{margin-bottom:23px}
+.auth-tabs{margin-bottom:18px}
+.auth-bottom-note{margin-top:18px}
+.auth-footer{padding-bottom:20px}
+.auth-demo{margin-top:18px}
+.auth-top{padding-top:15px}
+}
+
+@media(max-width:1250px){.reference-dashboard{grid-template-columns:175px minmax(0,1fr) 235px;gap:20px}
+.reference-metrics{padding:17px 12px;gap:17px}
+.reference-metrics .metric{padding:17px 13px}
+.reference-continue{grid-template-columns:50px 1fr 31px;gap:8px;padding:20px 14px}
+.reference-continue>.reference-icon{width:50px;height:65px}
+.reference-continue h2{font-size:17px}
+.reference-continue p{font-size:15px}
+.reference-continue button,.reference-continue button .reference-icon{width:31px;height:34px}
+.study-goal{padding:22px 16px}
+.study-goal .section-title h2{font-size:17px}
+.goal-ring{width:160px;height:160px}
+.tutor-grid{grid-template-columns:minmax(0,1fr) 290px}
+.tutor-heading{padding:18px 16px}
+.tutor-actions{padding:10px}
+.tutor-actions button{font-size:9px}
+.assignment-context{padding:16px}
+.message p,.message.student p{font-size:14px}
+}
+
+@media(max-width:1100px){.sidebar{width:205px}
+.app-main{margin-left:205px}
+.workspace{padding:24px 20px}
+.reference-dashboard{grid-template-columns:170px minmax(0,1fr);gap:20px}
+.reference-dashboard-aside{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start}
+.brand .reference-logo{width:170px}
+.reference-nav-icon{width:25px;height:29px}
+.nav-item{font-size:13px;padding-left:9px;gap:9px}
+.tutor-view{padding:12px}
+.tutor-grid{grid-template-columns:minmax(0,1fr) 270px}
+.work-heading h2{font-size:22px}
+.auth-main{padding-left:28px;padding-right:28px}
+.auth-form-panel h2{font-size:30px}
+}
+
+@media(max-width:900px){.sidebar{width:190px;padding-left:10px;padding-right:10px}
+.app-main{margin-left:190px}
+.brand .reference-logo{width:158px}
+.workspace-chip b{font-size:11px}
+.nav-item{font-size:12px}
+.nav-heading{font-size:10px}
+.topbar{height:68px;padding:0 20px}
+.top-controls{gap:12px}
+.semester{display:none}
+.demo-strip{padding:7px 20px}
+.reference-dashboard{display:flex;flex-direction:column;gap:22px}
+.reference-metrics{width:100%;display:grid;grid-template-columns:1fr 1fr;background:#a9d2ff94;padding:14px;gap:13px;border-radius:18px}
+.reference-metrics .metric{min-height:135px}
+.reference-desk{width:100%}
+.reference-dashboard-aside{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.reference-dashboard-aside .recent-card{grid-column:1/-1}
+.tutor-grid{grid-template-columns:minmax(0,1fr)}
+.work-panel{position:static;max-width:none;margin-top:10px}
+.tutor-grid.closed{grid-template-columns:1fr}
+.conversation{max-height:450px}
+.auth-layout{grid-template-columns:40% minmax(0,1fr)}
+.auth-brand-panel.reference-login-art{min-height:100dvh;display:block}
+.auth-form-panel h2{font-size:28px}
+.auth-subtitle{font-size:14px}
+.auth-top{font-size:10px}
+.auth-tabs button{font-size:13px}
+.auth-form-options .text-link{font-size:11px;letter-spacing:0}
+.auth-form-options>span{font-size:10px}
+.auth-input-icon input{font-size:14px}
+.auth-submit{font-size:14px}
+.auth-main{padding:0 24px}
+.auth-footer{font-size:10px}
+}
+
+@media(max-width:640px){.sidebar{width:230px;transform:translateX(-100%);padding:18px 14px}
+.sidebar.mobile-open{transform:translateX(0)}
+.sidebar .brand{display:block}
+.sidebar .brand .reference-logo{width:175px}
+.sidebar .nav-item{min-height:43px;font-size:14px;justify-content:flex-start}
+.sidebar .nav-item span,.sidebar .nav-item small,.sidebar .workspace-chip,.sidebar .sidebar-lower,.sidebar .nav-heading{display:revert}
+.sidebar .workspace-chip{display:flex}
+.sidebar-lower{padding-top:40px}
+.sidebar .nav-heading{display:block}
+.app-main{margin-left:0}
+.workspace{padding:22px 16px 30px}
+.topbar{padding:0 16px;height:66px}
+.header-breadcrumb{font-size:12px}
+.top-controls .badge{padding:4px 9px;font-size:10px}
+.top-controls{gap:9px}
+.top-controls .avatar{width:32px;height:32px;font-size:11px}
+.demo-strip{padding:7px 16px;font-size:10px;line-height:1.5}
+.demo-strip button{font-size:10px}
+.demo-strip .strip-divider{margin:0 4px}
+.heading h1,h1{font-size:27px}
+.heading>p{font-size:14px}
+.reference-dashboard{margin-top:21px}
+.reference-metrics{gap:12px;padding:12px}
+.reference-metrics .metric{padding:16px 12px;min-height:139px}
+.metric strong{font-size:30px}
+.metric>div:first-child span{font-size:11px}
+.metric p{font-size:10px}
+.reference-dashboard-aside{grid-template-columns:1fr}
+.reference-dashboard-aside .recent-card{grid-column:auto}
+.reference-continue{grid-template-columns:62px 1fr 38px}
+.reference-continue h2{font-size:20px}
+.reference-continue>.reference-icon{width:62px;height:78px}
+.study-goal{max-width:100%}
+.goal-ring{width:180px;height:180px}
+.notes-card textarea{min-height:220px;padding:20px;font-size:14px}
+.paper-heading{padding:12px 16px}
+.assignment-bottom .text-link{margin-left:0}
+.reference-practice .recommendations{grid-template-columns:1fr 1fr}
+.tutor-view{padding:10px 10px 24px}
+.tutor-main,.work-panel{border-radius:20px}
+.tutor-heading{padding:17px 14px}
+.breadcrumb-inline{font-size:13px}
+.tutor-heading h1{font-size:22px}
+.status-row{gap:8px}
+.tutor-heading .rule-tooltip{font-size:10px}
+.conversation{padding:20px 12px 5px;max-height:430px}
+.message{max-width:91%}
+.message.student{max-width:91%}
+.message-content{padding:12px 14px}
+.message p,.message.student p{font-size:14px}
+.tutor-actions{grid-template-columns:1fr 1fr;padding:11px 12px;gap:8px}
+.tutor-actions button{font-size:11px;min-height:35px}
+.composer{margin:14px 12px 8px}
+.composer textarea{font-size:14px}
+.chat-top{padding:10px 14px;gap:8px}
+.chat-top>span{font-size:11px}
+.agent-connection{margin:0 12px 10px;font-size:11px}
+.agent-error{margin:12px;font-size:12px}
+.auth-layout{grid-template-columns:1fr;background:#fff}
+.auth-brand-panel.reference-login-art{min-height:0;height:220px;display:block;box-shadow:0 5px 12px #0002}
+.reference-login-art>img{object-fit:cover;object-position:50% 10%}
+.auth-main{padding:0 26px;min-height:calc(100dvh - 220px)}
+.auth-top{padding:17px 0;font-size:9px;text-align:center;max-width:none;margin:0}
+.auth-form-panel{max-width:430px;padding:10px 0 20px}
+.auth-mini-logo{display:none}
+.auth-welcome-icon{width:50px;height:50px;margin-bottom:20px}
+.auth-welcome-icon>.reference-icon{width:50px;height:50px}
+.auth-form-panel h2{font-size:30px}
+.auth-subtitle{font-size:14px;letter-spacing:.6px;margin-bottom:23px}
+.auth-tabs{gap:25px}
+.auth-tabs button{font-size:14px}
+.auth-input-icon{height:54px}
+.auth-input-icon>.reference-icon{height:54px;width:54px}
+.auth-input-icon input{font-size:16px;min-height:54px}
+.auth-form>label{margin-bottom:22px;font-size:12px}
+.auth-form-options>span{font-size:10px}
+.auth-form-options .text-link{font-size:12px}
+.auth-submit{font-size:14px}
+.auth-footer{font-size:9px;letter-spacing:.4px;padding-bottom:22px}
+.auth-brand-panel .auth-brand{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+@media(min-width:641px){.sidebar-lower{position:absolute;bottom:190px;left:14px;right:14px;padding-top:0;margin-top:0}
+.sidebar-user{display:none}
+.sidebar-help{display:flex;padding:8px;font-size:10px;background:#07369b70}
+.reference-sidebar-art{height:auto;bottom:0}
+.sidebar{overflow-y:auto;scrollbar-width:none}
+.sidebar::-webkit-scrollbar{display:none}
+}
+
+
+@media(max-width:640px){.reference-sidebar-art{max-height:190px;object-fit:cover;object-position:top}
+.sidebar-lower{position:relative;padding-top:25px}
+.sidebar-user{display:flex}
+.sidebar-help{display:flex}
+.sidebar{overflow:auto}
+.tutor-main{height:auto}
+.conversation{min-height:260px;max-height:420px}
+}
+
+
+.study-goal{display:block!important}
+.profile-button .avatar{width:46px;height:46px;overflow:hidden;background:#0c4ed0}
+.profile-button .avatar .reference-icon{width:46px;height:46px;border-radius:50%;object-fit:cover}
+
+@media(max-width:640px){.profile-button .avatar,.profile-button .avatar .reference-icon{width:32px;height:32px}
+}
+
+/* Fine source grain and continuous color ramps: never stretch the screenshot texture. */
+.sidebar{background:linear-gradient(100deg,#0b77ef 0%,#0d60d7 36%,#1044b7 76%,#1037a8 100%)}
+.reference-nav-icon{filter:brightness(0) invert(1)}
+.nav-item.active .reference-nav-icon{filter:brightness(0) saturate(100%) invert(17%) sepia(99%) saturate(4800%) hue-rotate(228deg) brightness(83%) contrast(112%)}
+.dashboard-view{background-color:#c4dfff;background-image:url('/assets/reference/fine-grain.png'),radial-gradient(ellipse at 93% 0%,#fff990 0%,#fff5a3b8 28%,#e7edcc35 58%,transparent 78%);background-size:262px 56px,100% 380px;background-position:0 0,top right;background-repeat:repeat,no-repeat}
+.conversation{background-color:#fff;background-image:url('/assets/reference/fine-grain.png'),radial-gradient(ellipse at 100% 5%,#fff58d 0%,#fff5a1bf 31%,#fff6bc45 55%,transparent 79%);background-size:262px 56px,100% 100%;background-position:0 0,center;background-repeat:repeat,no-repeat}
+
+/* The tutor follows the document: one page scroll, without nested chat/feedback panes. */
+.tutor-view{padding:24px 24px 48px}
+.tutor-grid{height:auto;min-height:0;gap:24px;align-items:start}
+.tutor-main,.tutor-main:has(.workflow){display:block;height:auto;min-height:0;padding-bottom:26px}
+.tutor-heading{padding:24px}
+.tutor-heading h1{font-size:24px;margin:10px 0 16px}
+.assignment-context{padding:24px}
+.assignment-context p{line-height:1.75}
+.chat-top{padding:18px 24px}
+.agent-connection{margin:0 24px 20px;padding:14px 16px;line-height:1.65}
+.conversation{height:auto;min-height:0;max-height:none;overflow:visible;overscroll-behavior:auto;flex:none;padding:28px 24px 8px}
+.message,.message.student{margin-bottom:32px;max-width:87%}
+.message-content{padding:18px 20px}
+.message p,.message.student p{line-height:1.75}
+.tutor-actions{padding:14px 20px;gap:10px}
+.tutor-actions button{min-height:40px;font-size:11px}
+.composer-area{padding-top:0}
+.composer{margin:24px 24px 12px;padding:16px}
+.composer textarea{min-height:84px}
+.composer-foot{padding:0 24px;line-height:1.6}
+.workflow-toggle{margin:24px 24px 0}
+.tutor-main .workflow,.tutor-main .source-panel{max-height:none;overflow:visible}
+.work-panel{position:static;top:auto;height:auto;max-height:none;overflow:visible;padding-bottom:26px}
+.work-heading{padding:22px 24px}
+.work-panel>.small{margin:18px 24px;line-height:1.7}
+.work-panel .upload-zone{margin:20px 22px;padding:26px 14px}
+.work-panel .diagram-preview{margin:22px 22px 12px}
+.work-panel>.feedback-list{height:auto;max-height:none;overflow:visible;padding-bottom:20px}
+.work-panel .feedback{padding-top:20px;padding-bottom:20px}
+.work-panel .feedback p{font-size:13px;line-height:1.75}
+.work-panel>.btn{margin-top:18px;margin-bottom:18px}
+@media(max-width:1100px){.tutor-view{padding:20px 16px 40px}.tutor-grid{gap:18px}.tutor-actions{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.tutor-view{padding:12px 10px 32px}.tutor-grid{gap:20px}.tutor-heading,.assignment-context{padding:20px 18px}.chat-top{padding:16px 18px}.agent-connection{margin:0 18px 18px}.conversation{padding:24px 16px 8px}.message,.message.student{max-width:95%;margin-bottom:26px}.message-content{padding:16px}.composer{margin:20px 16px 12px}.tutor-actions{padding:12px}.work-panel{margin-top:0}}
+
+.work-heading{border-radius:28px 28px 0 0}
+.work-panel>.text-link{margin:12px 22px}
+@media(max-width:640px){.work-heading{border-radius:20px 20px 0 0}}
+
+/* Reference continuation card, with a distinct symbol and identity for each course. */
+.study-switcher{min-width:0}
+.study-course-tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.study-course-tabs button{border:0;border-radius:20px;background:#ffffff80;padding:7px 9px;font-size:11px;color:#16409e;min-height:32px;flex:1}
+.study-course-tabs button[aria-pressed="true"]{background:#0746ce;color:#fff}
+.study-continuation{background:#fff;border-radius:24px;display:grid;grid-template-columns:74px minmax(0,1fr) 44px;gap:8px 12px;align-items:center;padding:22px 18px 19px;position:relative;box-shadow:0 9px 18px #16396312}
+.study-symbol{width:74px;height:88px;grid-row:1;align-self:start}
+.study-symbol>.reference-icon{width:100%;height:100%;object-fit:contain;filter:drop-shadow(5px 7px 5px #142a5930)}
+.study-symbol>svg{width:74px;height:88px;padding:12px;color:#fff;background:linear-gradient(135deg,#1879f9,#103bae);filter:drop-shadow(5px 7px 5px #142a5930)}
+.chemistry .study-symbol>svg{background:linear-gradient(135deg,#7c67e9,#4134a1)}
+.biology .study-symbol>svg{background:linear-gradient(135deg,#22a78d,#12665a)}
+.study-caption{grid-column:2/4;padding-right:5px;align-self:start}
+.study-caption h2{font-size:21px;line-height:1.3;color:#003dd0;margin:0 0 12px}
+.study-caption p{font-size:18px;color:#131721;margin:0}
+.study-play{grid-column:3;grid-row:2;border:0;background:none;padding:0;width:44px;height:46px;transform:translateY(-8px)}
+.study-play .reference-icon{width:44px;height:46px;filter:drop-shadow(3px 6px 4px #3b372a28)}
+.study-play:hover{transform:translateY(-10px) scale(1.05)}
+.study-progress{grid-row:2;grid-column:1/3;height:3px;background:#141414;overflow:hidden;margin:0 2px}
+.study-progress>span{display:block;height:100%;background:#28a748}
+.chemistry .study-progress>span{background:#7762d8}
+.biology .study-progress>span{background:#19927c}
+.study-next-topic{font-size:11px;line-height:1.6;color:#264e83;margin:12px 8px 0}
+.study-course-tabs button:focus-visible,.study-play:focus-visible{outline:3px solid #164fcd;outline-offset:4px}
+.stem-course.chemistry .course-avatar{background:#ede9ff;color:#6350bb}
+.stem-course.biology .course-avatar{background:#dff5ee;color:#147866}
+.stem-course.physics .course-avatar{background:#e1ecff;color:#1451d8}
+.course-preview{background:#f2f6ff;padding:16px;border-radius:14px;margin:16px 0;line-height:1.7}
+.course-preview p{margin:8px 0}
+.course-preview small{font-size:12px;color:#55647a;display:block}
+.recommendation-symbol{display:flex;color:#084bce;margin-bottom:12px}
+.student .nav-item.active,.instructor .nav-item.active{background:linear-gradient(180deg,#fff 0%,#fffbd3 48%,#fff5a0 100%);color:#003dd0!important;border-radius:14px;box-shadow:none}
+.nav-item.active .reference-nav-icon{opacity:1}
+@media(min-width:901px) and (max-width:1279px){.study-continuation{grid-template-columns:60px minmax(0,1fr) 36px;padding:18px 14px;gap:8px}.study-symbol{width:60px;height:76px}.study-symbol>svg{width:60px;height:76px}.study-caption h2{font-size:18px}.study-caption p{font-size:16px}.study-play,.study-play .reference-icon{width:36px;height:38px}}

@@ -1,3 +1,4 @@
+import {StudyContinuation,studyCourses,topicIcons} from "./StudyContinuation";
 import { useIdentity } from "./Auth";
 import React, { useState } from "react";
 import {
@@ -9,14 +10,11 @@ import {
   Clock,
   CheckCircle2,
   Atom,
-  FlaskConical,
-  Leaf,
   Lightbulb,
   Activity,
   TrendingUp,
   RotateCcw,
   Check,
-  Play,
   FileText,
   ChartNoAxesCombined,
 } from "lucide-react";
@@ -50,236 +48,50 @@ import {
   Field,
   Empty,
 } from "./components";
-export function StudentDashboard({
-  navigate,
-  openTutor,
-  startPractice,
-}: {
-  navigate: (v: string) => void;
-  openTutor: (id: string) => void;
-  startPractice: (t: string) => void;
-}) {
-  const { state } = useDemo();
-  const identity = useIdentity();
-  const a = state.assignments[0];
-  const events = state.events;
-  return (
-    <>
-      <Heading
-        title={`Welcome back, ${identity.demo ? "Jordan" : identity.displayName.split(" ")[0]}`}
-        subtitle="Ready to continue learning? Pick up where you left off."
-        kicker="YOUR LEARNING WORKSPACE"
-      />
-      <div className="metrics">
-        <Metric
-          icon={BookOpen}
-          label="Active Courses"
-          value="3"
-          detail="A semester of possibilities"
-        />
-        <Metric
-          icon={ClipboardList}
-          label="Assignments in Progress"
-          value="2"
-          detail="One step at a time"
-        />
-        <Metric
-          icon={CheckCircle2}
-          label="Practice Sessions Completed"
-          value={String(14 + events.length)}
-          detail={`${events.length} new in this browser`}
-        />
-        <Metric
-          icon={Target}
-          label="Weekly Study Goal"
-          value="68%"
-          detail="Just a little more progress"
-          progress
-        />
+export function StudentDashboard({navigate,openTutor,startPractice}:{navigate:(v:string)=>void;openTutor:(id:string)=>void;startPractice:(t:string)=>void;}) {
+  const {state,set}=useDemo();
+  const identity=useIdentity();
+  const events=state.events;
+  const selectedCourse=studyCourses.find(c=>c.name===state.course)||studyCourses[0];
+  return <>
+    <Heading title={`Welcome back, ${identity.demo?'Lorenna':identity.displayName.split(' ')[0]}`} subtitle="Ready to continue learning? Pick up where you left off." kicker="YOUR LEARNING WORKSPACE" />
+    <div className="reference-dashboard">
+      <section className="metrics reference-metrics" aria-label="Learning summary">
+        <Metric icon={BookOpen} label="Active Courses" value="3" detail="A semester of possibilities"/>
+        <Metric icon={ClipboardList} label="Assignments in Progress" value="2" detail="One step at a time"/>
+        <Metric icon={CheckCircle2} label="Practice Sessions Completed" value={String(14+events.length)} detail={`${events.length} new in this browser`}/>
+        <Metric icon={Target} label="Weekly Study Goal" value="68%" detail="Just a little more progress" progress/>
+      </section>
+      <div className="reference-desk">
+        <Card className="notes-card reference-paper">
+          <h2 className="paper-heading">Notes</h2>
+          <label htmlFor="study-notes" className="sr-only">Your study notes</label>
+          <textarea id="study-notes" value={state.notes||''} maxLength={4000} onChange={e=>set(s=>({...s,notes:e.target.value}))} placeholder={"Write anything here: due dates, questions to ask in class, or concepts to look over.\n\nFor example: Physics homework is due soon. Review force components before the next study session."} />
+          <span className="notes-meta">Saved in this browser · {(state.notes||'').length}/4,000</span>
+        </Card>
+        <section className="reference-paper desk-assignments" aria-label="Current assignments">
+          <div className="paper-heading"><h2>On your desk</h2><button className="text-link" onClick={()=>navigate('Assignments')}>View all</button></div>
+          {state.assignments.slice(0,2).map(a=><Card className="latest-assignment" key={a.id}>
+            <div className="assignment-top"><span className="course-tag">PHY 2048 · PHYSICS I</span><Badge tone="amber">{a.status}</Badge></div>
+            <h3>{a.title}</h3><p>{a.id==='hw2'?'Problem 3 · Block on an incline':a.description}</p>
+            <div className="assignment-bottom"><span><Clock size={14}/> Due {new Date(a.due+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><Badge tone="blue">{helpLevels[effectiveLevel(state.policy,a)-1]}</Badge><button className="text-link" onClick={()=>openTutor(a.id)}>Open assignment</button></div>
+          </Card>)}
+        </section>
+        <section className="reference-paper reference-practice"><h2 className="paper-heading">A good place to focus</h2><div className="recommendations">{['Force Components','Free-Body Diagrams','Newton’s Laws','Inclined Planes'].map((topic,i)=><Card key={topic}><span className="recommendation-symbol">{React.createElement(topicIcons[topic]||Atom,{size:23})}</span><h3>{topic}</h3><p>{[12,10,15,15][i]} min · Guided practice</p><button className="text-link" onClick={()=>startPractice(topic)}>Start Practice</button></Card>)}</div></section>
       </div>
-      <div className="dashboard-grid">
-        <div>
-          <Card className="continue-card">
-            <div className="continue-icon">
-              <Atom size={27} />
-            </div>
-            <div className="continue-copy">
-              <div className="kicker">PICK UP WHERE YOU LEFT OFF</div>
-              <h2>Physics I — Newton’s Laws</h2>
-              <p>
-                A little clarity. A little confidence. Your next step is here.
-              </p>
-              <div className="progress-with-label">
-                <Progress value={68} />
-                <span>68%</span>
-              </div>
-            </div>
-            <Button onClick={() => openTutor("hw2")}>
-              Continue Learning
-              <ArrowRight size={16} />
-            </Button>
-          </Card>
-          <SectionTitle
-            title="On your desk"
-            action={
-              <button
-                className="text-link"
-                onClick={() => navigate("Assignments")}
-              >
-                All assignments
-                <ArrowRight size={14} />
-              </button>
-            }
-          />
-          <Card className="latest-assignment">
-            <div className="assignment-top">
-              <span className="course-tag">PHY 2048 · PHYSICS I</span>
-              <Badge tone="amber">In progress</Badge>
-            </div>
-            <h2>{a.title}</h2>
-            <p>Problem 3 · Block on an incline</p>
-            <div className="assignment-bottom">
-              <span>
-                <Clock size={14} />
-                Due{" "}
-                {new Date(a.due + "T12:00:00").toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                })}
-              </span>
-              <Badge tone="blue">
-                {helpLevels[effectiveLevel(state.policy, a) - 1]}
-              </Badge>
-              <button className="text-link" onClick={() => openTutor(a.id)}>
-                Open assignment
-                <ArrowRight size={15} />
-              </button>
-            </div>
-          </Card>
-          <SectionTitle
-            title="A good place to focus"
-            subtitle="Recommendations based on simulated learning history"
-          />
-          <div className="recommendations">
-            {[
-              "Force Components",
-              "Free-Body Diagrams",
-              "Newton’s Laws",
-              "Inclined Planes",
-            ].map((x, i) => (
-              <Card key={x}>
-                <span className={"practice-icon tint-" + i}>
-                  {i === 0 ? (
-                    <ChartNoAxesCombined size={20} />
-                  ) : i === 1 ? (
-                    <FileText size={20} />
-                  ) : i === 2 ? (
-                    <Atom size={20} />
-                  ) : (
-                    <TrendingUp size={20} />
-                  )}
-                </span>
-                <h3>
-                  {x === "Force Components"
-                    ? "Understanding Force Components"
-                    : x === "Free-Body Diagrams"
-                      ? "Drawing Free-Body Diagrams"
-                      : x === "Inclined Planes"
-                        ? "Inclined Plane Problems"
-                        : "Newton’s Second Law"}
-                </h3>
-                <p>{[12, 10, 15, 15][i]} min · Guided practice</p>
-                <button className="text-link" onClick={() => startPractice(x)}>
-                  Start Practice
-                  <ArrowRight size={14} />
-                </button>
-              </Card>
-            ))}
-          </div>
+      <aside className="reference-dashboard-aside">
+        <div className="study-switcher">
+          <div className="study-course-tabs" aria-label="Choose a course to continue">{studyCourses.map(c=><button key={c.name} aria-pressed={selectedCourse.name===c.name} onClick={()=>set(s=>({...s,course:c.name}))}>{c.subject}</button>)}</div>
+          <StudyContinuation course={selectedCourse} onContinue={()=>selectedCourse.name==='Physics I'?openTutor('hw2'):navigate('My Courses')}/>
+          <p className="study-next-topic">Next up · {selectedCourse.topic}</p>
         </div>
-        <aside>
-          <Card className="study-goal">
-            <SectionTitle
-              title="Your weekly goal"
-              action={<Flame size={19} />}
-            />
-            <div className="goal-ring">
-              <svg viewBox="0 0 140 140" aria-hidden="true">
-                <circle
-                  cx="70"
-                  cy="70"
-                  r="58"
-                  fill="none"
-                  stroke="#edf0f8"
-                  strokeWidth="9"
-                />
-                <circle
-                  cx="70"
-                  cy="70"
-                  r="58"
-                  fill="none"
-                  stroke="#3359c7"
-                  strokeWidth="9"
-                  strokeDasharray="248 365"
-                  strokeLinecap="round"
-                  transform="rotate(-90 70 70)"
-                />
-              </svg>
-              <div>
-                <b>68%</b>
-                <span>of your weekly goal</span>
-              </div>
-            </div>
-            <p>
-              You’re building a habit.
-              <br />
-              Keep showing up for yourself.
-            </p>
-            <Badge>3.4 of 5 hours · simulated</Badge>
-          </Card>
-          <Card className="recent-card">
-            <SectionTitle title="Recent activity" />
-            <div className="timeline">
-              {[
-                ...events.map((e) => ({
-                  label: e.label,
-                  time: "This session",
-                })),
-                {
-                  label: "Practiced force components",
-                  time: "Today · 10:42 AM",
-                },
-                {
-                  label: "Reviewed free-body diagrams",
-                  time: "Today · 9:15 AM",
-                },
-                {
-                  label: "Completed an inclined-plane exercise",
-                  time: "Yesterday",
-                },
-                {
-                  label: "Received feedback on sign conventions",
-                  time: "Yesterday",
-                },
-              ]
-                .slice(0, 5)
-                .map((e, i) => (
-                  <div key={i}>
-                    <span className="timeline-dot" />
-                    <div>
-                      <b>{e.label}</b>
-                      <small>{e.time}</small>
-                    </div>
-                  </div>
-                ))}
-            </div>
-            <Badge>Simulated history + local attempts</Badge>
-          </Card>
-        </aside>
-      </div>
-    </>
-  );
+        <Card className="study-goal"><SectionTitle title="Your Weekly Goal" action={<Flame size={20}/>}/><div className="goal-ring"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="58" fill="none" stroke="#c5dfff" strokeWidth="9"/><circle cx="70" cy="70" r="58" fill="none" stroke="#003cc7" strokeWidth="9" strokeDasharray="248 365" strokeLinecap="round" transform="rotate(-90 70 70)"/></svg><div><b>68%</b><span>of your weekly goal</span></div></div><p>You’re building a habit. Keep showing up for yourself.</p><Badge>3.4 of 5 hours studied</Badge><small className="goal-simulation">Simulated study activity</small></Card>
+        <Card className="recent-card"><SectionTitle title="Recent activity"/><div className="timeline">{[...events.map(e=>({label:e.label,time:'This session'})),{label:'Practiced force components',time:'Today'},{label:'Reviewed free-body diagrams',time:'Yesterday'}].slice(0,4).map((e,i)=><div key={i}><span className="timeline-dot"/><div><b>{e.label}</b><small>{e.time}</small></div></div>)}</div><Badge>Sample history + local attempts</Badge></Card>
+      </aside>
+    </div>
+  </>;
 }
+
 export function Metric({
   icon: Icon,
   label,
@@ -326,43 +138,16 @@ export function StudentCourses({
         subtitle="Your courses, materials, and learning conversations in one place."
       />
       <div className="course-list">
-        {[
-          {
-            name: "Physics I",
-            code: "PHY 2048",
-            icon: Atom,
-            color: "blue",
-            teacher: "Dr. Chen",
-            topic: "Newton’s Laws",
-            progress: 68,
-          },
-          {
-            name: "Chemistry II",
-            code: "CHM 2046",
-            icon: FlaskConical,
-            color: "purple",
-            teacher: "Dr. Rivera",
-            topic: "Chemical equilibrium",
-            progress: 42,
-          },
-          {
-            name: "Biology I",
-            code: "BSC 1010",
-            icon: Leaf,
-            color: "green",
-            teacher: "Dr. Patel",
-            topic: "Cell structure",
-            progress: 51,
-          },
-        ].map((c) => (
-          <Card key={c.name}>
-            <div className={"course-avatar " + c.color}>
+        {studyCourses.map((c) => (
+          <Card key={c.name} className={"stem-course "+c.theme}>
+            <div className={"course-avatar " + c.theme}>
               <c.icon size={26} />
             </div>
             <span className="kicker">{c.code} · FALL 2026</span>
             <h2>{c.name}</h2>
             <p>{c.teacher} · Simulated course</p>
             <div className="course-description">{c.topic}</div>
+            {state.course===c.name && c.name!=="Physics I" && <div className="course-preview" role="status"><b>Study focus</b><p>{c.description}</p><small>Course overview preview. Live tutoring and assignments are currently available for Physics I.</small></div>}
             <Progress value={c.progress} />
             <div className="course-bottom">
               <span>{c.progress}% explored</span>
@@ -370,10 +155,10 @@ export function StudentCourses({
                 variant="outline"
                 onClick={() => {
                   set((s) => ({ ...s, course: c.name }));
-                  openTutor("hw2");
+                  if(c.name === "Physics I") openTutor("hw2");
                 }}
               >
-                {c.name === "Physics I" ? "Continue course" : "Explore demo"}
+                {c.name === "Physics I" ? "Continue course" : state.course===c.name ? "Course selected" : "Explore course"}
                 <ArrowRight size={15} />
               </Button>
             </div>
@@ -520,17 +305,17 @@ export function Practice({ initialTopic }: { initialTopic: string }) {
             subtitle="Choose a concept and a comfortable starting point."
           />
           <div className="topic-grid">
-            {topics.map((t) => (
+            {topics.map((t) => {const TopicIcon=topicIcons[t]||Atom;return (
               <button
                 key={t}
                 className={"topic " + (topic === t ? "selected" : "")}
                 onClick={() => setTopic(t)}
               >
-                <Atom size={19} />
+                <TopicIcon size={19} />
                 {t}
                 {topic === t && <Check size={16} />}
               </button>
-            ))}
+            );})}
           </div>
           <Field label="Difficulty">
             <div className="segmented">
@@ -767,4 +552,5 @@ export function StudyHistory() {
     </>
   );
 }
+
 

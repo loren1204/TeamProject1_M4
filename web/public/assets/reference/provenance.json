@@ -1,0 +1,247 @@
+[
+  {
+    "asset": "login-art.png",
+    "source": "Screenshot 2026-11-28 at 12.13.32\u202fAM.png",
+    "crop": [
+      6,
+      1,
+      568,
+      677
+    ],
+    "method": "Exact pixel crop; no generation or redraw",
+    "source_sha256": "8a7705c9c0684cf059880a752149a65ac1a52ccac5479134d871a589c3c5b6c8"
+  },
+  {
+    "asset": "logo.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      46,
+      45,
+      333,
+      228
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "sidebar-art.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      15,
+      950,
+      356,
+      1224
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "workspace-emblem.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      40,
+      265,
+      109,
+      331
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "profile-art.png",
+    "source": "Screenshot 2026-11-28 at 12.13.42\u202fAM.png",
+    "crop": [
+      1128,
+      18,
+      1177,
+      66
+    ],
+    "method": "Exact pixel crop; no generation or redraw",
+    "source_sha256": "c886a44263c66c996f8f62df9efce2bf7228ec663e9a35cd252c7c22b7b38ac6"
+  },
+  {
+    "asset": "nav-dashboard.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      52,
+      467,
+      98,
+      509
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "nav-courses.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      50,
+      538,
+      100,
+      577
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "nav-assignments.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      54,
+      603,
+      99,
+      648
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "nav-tutor.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      53,
+      671,
+      106,
+      726
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "nav-practice.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      53,
+      747,
+      104,
+      800
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "nav-history.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      51,
+      831,
+      99,
+      882
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "nav-settings.png",
+    "source": "Screenshot 2026-11-28 at 12.23.28\u202fAM.png",
+    "crop": [
+      51,
+      901,
+      99,
+      947
+    ],
+    "source_sha256": "847fc4e7def1a9c9d07e96208049e667a87a41ffab10c5cdc7516fbabb2ccc60",
+    "method": "Exact crop from the higher-resolution supplied reference. No generation or redraw. Blue/yellow icon backing keyed to alpha; artwork leading edge faded for seamless blending where applicable."
+  },
+  {
+    "asset": "brain-icon.png",
+    "source": "Screenshot 2026-11-28 at 12.13.32\u202fAM.png",
+    "crop": [
+      731,
+      106,
+      782,
+      156
+    ],
+    "method": "Exact pixel crop; no generation or redraw",
+    "source_sha256": "8a7705c9c0684cf059880a752149a65ac1a52ccac5479134d871a589c3c5b6c8"
+  },
+  {
+    "asset": "mail-icon.png",
+    "source": "Screenshot 2026-11-28 at 12.13.32\u202fAM.png",
+    "crop": [
+      731,
+      336,
+      784,
+      386
+    ],
+    "method": "Exact pixel crop; no generation or redraw",
+    "source_sha256": "8a7705c9c0684cf059880a752149a65ac1a52ccac5479134d871a589c3c5b6c8"
+  },
+  {
+    "asset": "lock-icon.png",
+    "source": "Screenshot 2026-11-28 at 12.13.32\u202fAM.png",
+    "crop": [
+      731,
+      417,
+      784,
+      468
+    ],
+    "method": "Exact pixel crop; no generation or redraw",
+    "source_sha256": "8a7705c9c0684cf059880a752149a65ac1a52ccac5479134d871a589c3c5b6c8"
+  },
+  {
+    "asset": "study-icon.png",
+    "source": "Screenshot 2026-11-28 at 12.13.42\u202fAM.png",
+    "crop": [
+      965,
+      229,
+      1032,
+      311
+    ],
+    "method": "Exact pixel crop; no generation or redraw",
+    "source_sha256": "c886a44263c66c996f8f62df9efce2bf7228ec663e9a35cd252c7c22b7b38ac6"
+  },
+  {
+    "asset": "play-icon.png",
+    "source": "Screenshot 2026-11-28 at 12.13.42\u202fAM.png",
+    "crop": [
+      1131,
+      288,
+      1169,
+      327
+    ],
+    "method": "Exact pixel crop; no generation or redraw",
+    "source_sha256": "c886a44263c66c996f8f62df9efce2bf7228ec663e9a35cd252c7c22b7b38ac6"
+  },
+  {
+    "asset": "workspace-texture.png",
+    "source": "Screenshot 2026-11-28 at 12.13.42\u202fAM.png",
+    "crop": [
+      680,
+      94,
+      1204,
+      205
+    ],
+    "method": "Exact pixel crop; no generation or redraw",
+    "source_sha256": "c886a44263c66c996f8f62df9efce2bf7228ec663e9a35cd252c7c22b7b38ac6"
+  },
+  {
+    "asset": "fine-grain.png",
+    "source": "workspace-texture.png",
+    "size": [
+      524,
+      111
+    ],
+    "method": "Deterministic high-pass separation of source grain from background color. No invented noise; fixed render size prevents enlargement."
+  },
+  {
+    "refinement": "Continuation card",
+    "source": "Screenshot 2026-11-28 at 12.43.09\u202fAM.png",
+    "sha256": "4a4a7e1131018aa6ea4abb89401df9007e002a2ba52b07ecbf99682023c15ea6",
+    "crops": {
+      "study-icon.png": [
+        15,
+        36,
+        107,
+        147
+      ],
+      "play-icon.png": [
+        241,
+        117,
+        294,
+        170
+      ]
+    },
+    "method": "Exact reference crops; no image generation."
+  }
+]

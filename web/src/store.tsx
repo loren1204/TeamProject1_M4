@@ -10,6 +10,7 @@ import {
   materials,
 } from "./data";
 export type DemoState = {
+  notes: string;
   role: Role;
   policy: Policy;
   assignments: Assignment[];
@@ -20,6 +21,7 @@ export type DemoState = {
   tutorEvents: { assignmentId: string; level: number; at: number }[];
 };
 const initial: DemoState = {
+  notes: "",
   role: "student",
   policy: defaultPolicy,
   assignments,
@@ -92,4 +94,5 @@ export function Provider({
   );
 }
 export const useDemo = () => useContext(Context);
+
 

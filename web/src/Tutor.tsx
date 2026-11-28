@@ -1,3 +1,4 @@
+import {ReferenceIcon} from "./ReferenceAssets";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Sparkles,
@@ -75,9 +76,11 @@ export default function Tutor({
   const [expanded, setExpanded] = useState<number[]>([]);
   const fileRef = useRef<HTMLInputElement>(null);
   const bottom = useRef<HTMLDivElement>(null);
+  const followConversation = useRef(false);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   useEffect(() => {
+    followConversation.current = false;
     if (a.id === "hw2") setChat(initialMessages);
     else
       setChat([
@@ -90,8 +93,9 @@ export default function Tutor({
     setSample(a.id === "hw2");
   }, [a.id]);
   useEffect(() => {
+    if (!followConversation.current) return;
     bottom.current?.scrollIntoView({
-      behavior: state.compact ? "instant" : "smooth",
+      behavior: state.compact || window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       block: "nearest",
     });
   }, [chat, thinking]);
@@ -104,6 +108,7 @@ export default function Tutor({
   async function send(action: TutorAction = "message", message = input) {
     if (thinking) return;
     if (action === "message" && !message.trim()) return;
+    followConversation.current = true;
     const labels = {
       message: message.trim(),
       question: "Ask me a guiding question.",
@@ -246,7 +251,7 @@ export default function Tutor({
             <div className={"message " + m.role} key={i}>
               <div className="message-avatar">
                 {m.role === "ai" ? (
-                  <img src="/assets/mascot.png" alt="Instruct.AI" />
+                  <ReferenceIcon name="nav-tutor" />
                 ) : (
                   "JS"
                 )}
@@ -416,7 +421,7 @@ export default function Tutor({
       {workOpen && (
         <aside className="work-panel">
           <div className="work-heading">
-            <h2>Your Work</h2>
+            <h2>YOUR WORK</h2>
             <Badge>Problem {a.id === "hw2" ? "3" : "1"}</Badge>
           </div>
           <p className="muted small">Your thinking deserves a closer look.</p>
@@ -590,3 +595,4 @@ export default function Tutor({
 function SectionHeading({ label }: { label: string }) {
   return <h3>{label}</h3>;
 }
+

@@ -1,3 +1,4 @@
+import {ReferenceLogo,ReferenceIcon,ReferenceNavIcon} from "./ReferenceAssets";
 import { useIdentity } from "./Auth";
 import React, { useState } from "react";
 import {
@@ -70,7 +71,7 @@ export default function App() {
   const profileName = identity.demo
     ? state.role === "instructor"
       ? "Dr. Chen"
-      : "Jordan Smith"
+      : "Lorenna Solis"
     : identity.displayName;
   const initials = profileName
     .split(/\s+/)
@@ -139,16 +140,13 @@ export default function App() {
             navigate(instructor ? "Overview" : "Dashboard");
           }}
         >
-          <span className="brand-mark">改善</span>
-          <strong>
-            kaizen<span>✳</span>
-          </strong>
+          <ReferenceLogo />
         </a>
         <div className="workspace-chip">
           <span
             className={"workspace-icon " + (instructor ? "purple" : "blue")}
           >
-            <GraduationCap size={17} />
+            <ReferenceIcon name="workspace-emblem" />
           </span>
           <div>
             <b>University Workspace</b>
@@ -171,7 +169,7 @@ export default function App() {
               onClick={() => navigate(name)}
               aria-current={view === name ? "page" : undefined}
             >
-              <Icon size={18} />
+              <ReferenceNavIcon name={name} fallback={<Icon size={18} />} />
               <span>{name}</span>
               {name === "AI Tutor" && <Badge>AI</Badge>}
               {name === "Assignments" && (
@@ -180,6 +178,7 @@ export default function App() {
             </button>
           ))}
         </nav>
+        <img className="reference-sidebar-art" src="/assets/reference/sidebar-art.png" alt="" />
         <div className="sidebar-lower">
           <div className="reasoning-note">
             <ShieldCheck size={19} />
@@ -258,7 +257,7 @@ export default function App() {
               aria-expanded={profile}
             >
               <span className={"avatar " + (instructor ? "purple" : "")}>
-                {initials}
+                <ReferenceIcon name="profile-art" />
               </span>
               <ChevronDown size={13} />
             </button>
@@ -334,7 +333,7 @@ export default function App() {
         <div className="demo-strip">
           <span className="demo-dot" />
           Interactive prototype<span className="strip-divider">·</span>Simulated
-          {identity.demo ? "profiles, " : "course content, "} and
+          {identity.demo ? "profiles" : "course content"} and
           analytics. Tutor replies use NRP when configured. Settings persist in this browser.
           {identity.canTeach && (
             <button
@@ -347,7 +346,7 @@ export default function App() {
         </div>
         <main
           id="workspace-main"
-          className={"workspace " + (view === "AI Tutor" ? "tutor-view" : "")}
+          className={"workspace " + (view === "AI Tutor" ? "tutor-view" : view === "Dashboard" ? "dashboard-view" : "")}
         >
           {!instructor ? (
             <>
@@ -536,4 +535,5 @@ function WorkspaceSettings({ onReplay }: { onReplay: () => void }) {
     </>
   );
 }
+
 

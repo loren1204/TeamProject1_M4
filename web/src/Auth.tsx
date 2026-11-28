@@ -1,3 +1,4 @@
+import {ReferenceLogo,ReferenceIcon} from "./ReferenceAssets";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import {
@@ -102,7 +103,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         value={{
           user,
           demo,
-          displayName: demo ? "Jordan Smith" : displayName,
+          displayName: demo ? "Lorenna Solis" : displayName,
           canTeach: demo || role === "instructor",
           signOut,
         }}
@@ -237,48 +238,19 @@ function AuthScreen({
           : "Welcome back.";
   return (
     <div className="auth-layout">
-      <aside className="auth-brand-panel">
-        <a className="auth-brand" href="/" aria-label="Kaizen home">
-          <span>改善</span>
-          <strong>
-            kaizen<span>✳</span>
-          </strong>
-        </a>
-        <div className="auth-brand-copy">
-          <span className="auth-kicker">YOUR THINKING. YOUR POSSIBILITY.</span>
-          <h1>
-            A little better.
-            <br />
-            Every day.
-          </h1>
-          <p>
-            A learning companion that helps you understand the next step—and why
-            it matters.
-          </p>
-          <div className="auth-illustration">
-            <div className="auth-orbit" />
-            <img
-              src="/assets/mascot.png"
-              alt="Kaizen, your friendly robot learning companion"
-            />
-            <span className="auth-note">the “aha!” is yours.</span>
-          </div>
-        </div>
-        <div className="auth-brand-footer">
-          <ShieldCheck size={16} />
-          <span>Thoughtful guidance. Independent thinking.</span>
-        </div>
+      <aside className="auth-brand-panel reference-login-art" aria-label="Kaizen artwork from the supplied reference">
+        <img src="/assets/reference/login-art.png" alt="Kaizen 改善 logo above a golden jellyfish on blue and yellow artwork" />
       </aside>
       <main className="auth-main">
         <div className="auth-top">
-          <span>PERSONALIZED LEARNING · INSTRUCTOR-GUIDED AI</span>
+          <span>PERSONALIZED LEARNING  /  BUILT BY STUDENTS FOR STUDENTS</span>
         </div>
         <section className="auth-form-panel">
           <div className="auth-mini-logo">
-            改善 <b>kaizen</b>
+            <ReferenceLogo />
           </div>
           <div className="auth-welcome-icon">
-            <GraduationCap size={24} />
+            <ReferenceIcon name="brain-icon" />
           </div>
           <h2>{title}</h2>
           <p className="auth-subtitle">
@@ -288,7 +260,7 @@ function AuthScreen({
                 ? "Enter your email and we’ll send a password reset link."
                 : mode === "recovery"
                   ? "Choose a strong new password for your Kaizen account."
-                  : "Sign in to your Kaizen learning workspace."}
+                  : "Sign in to your kaizen workspace"}
           </p>
           {mode !== "forgot" && mode !== "recovery" && (
             <div className="auth-tabs">
@@ -328,7 +300,7 @@ function AuthScreen({
               <label>
                 Email address
                 <div className="auth-input-icon">
-                  <Mail size={17} />
+                  <ReferenceIcon name="mail-icon" />
                   <input
                     required
                     type="email"
@@ -345,7 +317,7 @@ function AuthScreen({
               <label>
                 {mode === "recovery" ? "New password" : "Password"}
                 <div className="auth-input-icon">
-                  <LockKeyhole size={17} />
+                  <ReferenceIcon name="lock-icon" />
                   <input
                     required
                     type={show ? "text" : "password"}
@@ -481,10 +453,11 @@ function AuthScreen({
           </div>
         </section>
         <footer className="auth-footer">
-          改善 · Continuous improvement, one step at a time.
+          Continuous improvement, one step at a time.
         </footer>
       </main>
     </div>
   );
 }
+
 
