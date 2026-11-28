@@ -512,3 +512,10 @@ h1,h2,h3{color:inherit}
 .student .nav-item.active,.instructor .nav-item.active{background:linear-gradient(180deg,#fff 0%,#fffbd3 48%,#fff5a0 100%);color:#003dd0!important;border-radius:14px;box-shadow:none}
 .nav-item.active .reference-nav-icon{opacity:1}
 @media(min-width:901px) and (max-width:1279px){.study-continuation{grid-template-columns:60px minmax(0,1fr) 36px;padding:18px 14px;gap:8px}.study-symbol{width:60px;height:76px}.study-symbol>svg{width:60px;height:76px}.study-caption h2{font-size:18px}.study-caption p{font-size:16px}.study-play,.study-play .reference-icon{width:36px;height:38px}}
+
+/* Locally edited source video: the animated art replaces the still login artwork. */
+.animated-login-art>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.login-animation-toggle{position:absolute;bottom:20px;left:20px;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #ffffff75;border-radius:24px;background:#083b9dd9;color:#fff;font-size:12px;backdrop-filter:blur(12px);min-height:38px}
+.login-animation-toggle:hover{background:#06318b}
+.login-animation-toggle:focus-visible{outline:3px solid #fff3a0;outline-offset:4px}
+@media(max-width:640px){.animated-login-art>video{object-position:50% 10%}.login-animation-toggle{bottom:12px;left:12px;font-size:11px;padding:7px 10px}}

@@ -243,5 +243,17 @@
       ]
     },
     "method": "Exact reference crops; no image generation."
+  },
+  {
+    "asset": "login-art-loop.mp4",
+    "source": "the \u2018aha\u2019 is yours.mp4",
+    "source_sha256": "4ac06b334a27fb3d94e3c7c5e46c52482d58326b8d3ba5c03bc3756a291776da",
+    "crop": [
+      0,
+      0,
+      896,
+      1080
+    ],
+    "method": "Preserve supplied animation artwork. Crop out the rendered login form; blend the last 0.8 seconds into the beginning, then rotate the clip to make a continuous 4.2-second cycle. H.264, 30 fps, no audio, fast-start. No generated replacement imagery."
   }
 ]

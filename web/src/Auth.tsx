@@ -1,3 +1,4 @@
+import {LoginAnimation} from "./LoginAnimation";
 import {ReferenceLogo,ReferenceIcon} from "./ReferenceAssets";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
@@ -238,9 +239,7 @@ function AuthScreen({
           : "Welcome back.";
   return (
     <div className="auth-layout">
-      <aside className="auth-brand-panel reference-login-art" aria-label="Kaizen artwork from the supplied reference">
-        <img src="/assets/reference/login-art.png" alt="Kaizen 改善 logo above a golden jellyfish on blue and yellow artwork" />
-      </aside>
+      <LoginAnimation />
       <main className="auth-main">
         <div className="auth-top">
           <span>PERSONALIZED LEARNING  /  BUILT BY STUDENTS FOR STUDENTS</span>
