@@ -29,5 +29,15 @@ Keep email confirmation enabled. Configure your own SMTP provider when appropria
 
 New sign-ups are students. An administrator may set `app_metadata.role` to `instructor` using Supabase's trusted Admin API or an approved administrative process. Client-editable `user_metadata` never grants instructor access. The profile table does not expose a writable role column.
 
+## Finding the instructor portal
+
+Both portals ship in the same `web/` application. After signing in, use **Instructor portal** in the top bar. Instructor accounts can switch between both workspaces; student accounts see an access explanation rather than silently missing navigation. Changing a profile name or editing browser storage does not grant instructor access.
+
+The administrator must assign the exact account using trusted `app_metadata.role = "instructor"`, then the user must sign out and sign back in to refresh their session. Do not place an Admin API key in the browser or expose a self-service role upgrade.
+
+When `VITE_ENABLE_DEMO=true`, the sign-in screen also offers separate Student and Instructor demos. Direct demo entry links are `/?demo=student` and `/?demo=instructor`. These links only work when demos are enabled and use isolated sample state, never authenticated account workspace storage. With demos disabled, a query string cannot bypass sign-in or grant an instructor role.
+
+The earlier Sites-hosted copy and the GitHub/Vercel application are separate publications. For the GitHub-connected version, use https://kaizen-instruct-ai.vercel.app/ and deploy from `loren1204/TeamProject1_M4`, root directory `web`.
+
 Course data, teaching settings and analytics remain prototype local/sample workflows. New tutor replies use the server-side NRP adapter when configured; see `web/README.md` for NRP secrets and integration limits. Account identity is real; workspace state is isolated per authenticated user in this browser. Future shared course data must use authenticated backend checks and appropriate course-level RLS.
 

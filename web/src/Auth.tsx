@@ -18,6 +18,7 @@ import {
 import { supabase, demoEnabled } from "./supabase";
 import {
   accountRole,
+  demoRoleFromSearch,
   accountStorageKey,
   validateNewPassword,
 } from "./auth-config";
@@ -36,7 +37,9 @@ type Mode = "login" | "signup" | "forgot" | "recovery";
 export default function AuthGate({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(!!supabase);
-  const [demo, setDemo] = useState(false);
+  const requestedDemo = demoRoleFromSearch(location.search, demoEnabled);
+  const [demo, setDemo] = useState(!!requestedDemo);
+  const [demoRole, setDemoRole] = useState<"student" | "instructor">(requestedDemo || "student");
   const [recovery, setRecovery] = useState(
     new URLSearchParams(location.search).get("mode") === "recovery",
   );
@@ -78,6 +81,11 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     };
   }, []);
   async function signOut() {
+    if (demo) {
+      setDemo(false);
+      history.replaceState(null, "", location.pathname);
+      return;
+    }
     if (supabase && user) {
       const { error } = await supabase.auth.signOut({scope:"local"});
       if (error) throw error;
@@ -102,7 +110,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     return (
       <IdentityContext.Provider
         value={{
-          user,
+          user: demo ? null : user,
           demo,
           displayName: demo ? "Lorenna Solis" : displayName,
           canTeach: demo || role === "instructor",
@@ -110,9 +118,10 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
         }}
       >
         <Provider
-          key={accountStorageKey(user?.id || null)}
-          storageKey={accountStorageKey(user?.id || null)}
-          initialRole={demo ? "student" : role}
+          key={demo ? accountStorageKey(null) + ":" + demoRole : accountStorageKey(user?.id || null)}
+          storageKey={accountStorageKey(demo ? null : user?.id || null)}
+          initialRole={demo ? demoRole : role}
+          requestedRole={demo ? demoRole : undefined}
           allowInstructor={demo || role === "instructor"}
         >
           {children}
@@ -124,7 +133,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     <AuthScreen
       initialMode={recovery ? "recovery" : "login"}
       initialError={sessionError}
-      onDemo={() => setDemo(true)}
+      onDemo={(role) => { setDemoRole(role); setDemo(true); }}
       onPasswordChanged={() => {
         setRecovery(false);
         history.replaceState(null, "", location.pathname);
@@ -140,7 +149,7 @@ function AuthScreen({
 }: {
   initialMode: Mode;
   initialError: string;
-  onDemo: () => void;
+  onDemo: (role: "student" | "instructor") => void;
   onPasswordChanged: () => void;
 }) {
   const [mode, setMode] = useState<Mode>(initialMode);
@@ -427,20 +436,24 @@ function AuthScreen({
               Back to sign in
             </button>
           )}
-          {mode === "signup" && (
+          {(mode === "signup" || mode === "login") && (
             <div className="auth-instructor-note">
               <GraduationCap size={18} />
               <p>
-                Teaching a course? Instructor access is assigned by your
-                workspace administrator.
+                Teaching a course? Sign in with your instructor account. Your
+                workspace administrator assigns instructor access.
               </p>
             </div>
           )}
           {demoEnabled && mode === "login" && (
             <div className="auth-demo">
-              <span>Just taking a look?</span>
-              <button onClick={onDemo}>
-                Explore the demo
+              <span>Explore with sample data</span>
+              <button onClick={() => onDemo("student")}>
+                Student demo
+                <ArrowRight size={14} />
+              </button>
+              <button onClick={() => onDemo("instructor")}>
+                Instructor demo
                 <ArrowRight size={14} />
               </button>
               <small>Sample profiles and data. No account required.</small>

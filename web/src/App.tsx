@@ -1,5 +1,6 @@
 import {ReferenceLogo,ReferenceIcon,ReferenceNavIcon} from "./ReferenceAssets";
 import { useIdentity } from "./Auth";
+import { demoEnabled } from "./supabase";
 import React, { useState } from "react";
 import {
   LayoutDashboard,
@@ -88,6 +89,7 @@ export default function App() {
   const [mobile, setMobile] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const [help, setHelp] = useState(false);
+  const [instructorAccess, setInstructorAccess] = useState(false);
   const instructor = identity.canTeach && state.role === "instructor";
   const nav = instructor ? instructorNav : studentNav;
   function navigate(v: string) {
@@ -236,7 +238,14 @@ export default function App() {
             </span>
           </div>
           <div className="top-controls">
-            <Badge tone={instructor ? "purple" : "blue"}>
+            <button
+              className="portal-switch"
+              onClick={() => instructor ? switchRole("student") : identity.canTeach ? switchRole("instructor") : setInstructorAccess(true)}
+            >
+              {instructor ? <GraduationCap size={16} /> : <ShieldCheck size={16} />}
+              {instructor ? "Student portal" : "Instructor portal"}
+            </button>
+            <Badge tone="blue">
               {instructor ? "Instructor" : "Student"} view
             </Badge>
             <span className="semester">Fall 2026</span>
@@ -335,14 +344,6 @@ export default function App() {
           Interactive prototype<span className="strip-divider">·</span>Simulated
           {identity.demo ? "profiles" : "course content"} and
           analytics. Tutor replies use NRP when configured. Settings persist in this browser.
-          {identity.canTeach && (
-            <button
-              onClick={() => switchRole(instructor ? "student" : "instructor")}
-            >
-              <ArrowLeftRight size={12} />
-              Switch to {instructor ? "student" : "instructor"}
-            </button>
-          )}
         </div>
         <main
           id="workspace-main"
@@ -432,6 +433,17 @@ export default function App() {
           <span>改善 · A little better, every day.</span>
         </footer>
       </div>
+      {instructorAccess && (
+        <Modal title="Instructor access" onClose={() => setInstructorAccess(false)}>
+          <p>Your account currently has student access. Ask your workspace administrator to enable instructor access for <b>{identity.user?.email || "your account"}</b>.</p>
+          <p className="muted">Already have an instructor account? Sign out and use that account to open the teaching workspace.</p>
+          <div className="modal-actions">
+            <Button variant="outline" onClick={() => setInstructorAccess(false)}>Back to learning</Button>
+            <Button onClick={() => identity.signOut().catch(e => notify(e instanceof Error ? e.message : "Could not sign out. Please try again."))}>Sign out</Button>
+          </div>
+          {demoEnabled && <a className="text-link" href="/?demo=instructor">Preview the instructor demo with sample data <ArrowUpRight size={14} /></a>}
+        </Modal>
+      )}
       {help && (
         <Modal
           title="A learning workspace, together."

@@ -42,17 +42,19 @@ export function Provider({
   storageKey = "kaizen-demo-v3",
   initialRole = "student",
   allowInstructor = true,
+  requestedRole,
 }: {
   children: React.ReactNode;
   storageKey?: string;
   initialRole?: Role;
   allowInstructor?: boolean;
+  requestedRole?: Role;
 }) {
   const [state, set] = useState<DemoState>(() => {
     try {
       const s = JSON.parse(localStorage.getItem(storageKey) || "null");
       if (s?.assignments?.length && s?.policy)
-        return { ...initial, ...s, role: allowInstructor ? s.role : "student" };
+        return { ...initial, ...s, role: allowInstructor ? requestedRole || s.role : "student" };
     } catch {}
     return { ...structuredClone(initial), role: initialRole };
   });

@@ -33,6 +33,7 @@ import {
   YAxis,
   Tooltip,
   CartesianGrid,
+  LabelList,
 } from "recharts";
 import { useDemo } from "./store";
 import {
@@ -89,7 +90,7 @@ export function InstructorDashboard({
     <>
       <Heading
         title={analyticsOnly ? "Learning Analytics" : "Course Overview"}
-        subtitle="Understand how students are learning and customize how your AI assistant supports them."
+        subtitle="See where students need support. Shape the guidance they receive."
         kicker="INSTRUCTOR WORKSPACE"
         action={
           <Button variant="outline" onClick={onStudent}>
@@ -108,7 +109,7 @@ export function InstructorDashboard({
         </span>
         <span>
           <Users size={15} />
-          218 students<Badge tone="purple">Simulated data</Badge>
+          218 students<Badge tone="blue">Simulated data</Badge>
         </span>
       </div>
       <div className="metrics">
@@ -165,26 +166,27 @@ export function InstructorDashboard({
               <BarChart
                 data={data}
                 layout="vertical"
-                margin={{ top: 10, right: 24, left: 8, bottom: 0 }}
-                barSize={18}
+                margin={{ top: 12, right: 42, left: 0, bottom: 0 }}
+                barSize={16}
               >
-                <CartesianGrid horizontal={false} stroke="#eff0f5" />
+                <CartesianGrid horizontal={false} stroke="#edf2fa" />
                 <XAxis
                   type="number"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: "#8d91a2" }}
+                  tick={{ fontSize: 12, fill: "#586980" }}
+                  domain={[0, (max: number) => Math.ceil(max * 1.2)]}
                 />
                 <YAxis
                   dataKey="name"
                   type="category"
-                  width={215}
+                  width={200}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fontSize: 11, fill: "#596079" }}
+                  tick={{ fontSize: 12, fill: "#334862" }}
                 />
                 <Tooltip
-                  cursor={{ fill: "#f5f3fb" }}
+                  cursor={{ fill: "#eff6ff" }}
                   content={({ active, payload }) =>
                     active && payload?.length ? (
                       <div className="chart-tooltip">
@@ -197,10 +199,12 @@ export function InstructorDashboard({
                 />
                 <Bar
                   dataKey="count"
-                  fill="#8c79cd"
-                  radius={[0, 4, 4, 0]}
+                  fill="#1258dc"
+                  radius={[0, 5, 5, 0]}
                   isAnimationActive={!state.compact}
-                />
+                >
+                  <LabelList dataKey="count" position="right" fill="#25415e" fontSize={12} />
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -213,19 +217,18 @@ export function InstructorDashboard({
           <div className="insight-icon">
             <Lightbulb size={22} />
           </div>
-          <Badge tone="purple">TEACHING INSIGHT</Badge>
-          <h2>A diagram can change the conversation.</h2>
+          <Badge tone="amber">TEACHING INSIGHT</Badge>
+          <h2>Start with a diagram.</h2>
           <p>
-            Force components and missing diagrams appear together in this
-            simulated dataset. A short in-class diagram exercise could help
-            students connect the two.
+            Try a short in-class exercise connecting force components to a
+            free-body diagram.
           </p>
           <div className="insight-stat">
-            <strong>31</strong>
+            <strong>{data[1].count}</strong>
             <span>
               sample requests about
               <br />
-              force components this week
+              force components · {period.toLowerCase()}
             </span>
           </div>
           <Button variant="outline" onClick={onPolicy}>
@@ -339,7 +342,7 @@ export function InstructorDashboard({
             Related assignment: {state.assignments[0].title}. Students most
             often request help connecting the diagram to the symbolic setup.
           </p>
-          <Badge tone="purple">
+          <Badge tone="blue">
             {Math.round(
               (concepts.find((c) => c[0] === concept)?.[1] || 0) *
                 factors[period],
@@ -373,7 +376,7 @@ export function InstructorDashboard({
           }
           onClose={() => setDetail(null)}
         >
-          <Badge tone="purple">Simulated assignment insight</Badge>
+          <Badge tone="blue">Simulated assignment insight</Badge>
           <dl className="detail-list">
             <dt>Most common difficulty</dt>
             <dd>
@@ -438,9 +441,9 @@ export function ReasoningProfile({ onStudent }: { onStudent: () => void }) {
     <>
       <Heading
         title="Professor Reasoning Profile"
-        subtitle="Customize how Instruct.AI guides students through your course material and assignments."
+        subtitle="Choose the reasoning habits and help level for your course."
         action={
-          <Badge tone="purple">
+          <Badge tone="blue">
             <ShieldCheck size={13} />
             Physics I
           </Badge>
@@ -449,8 +452,8 @@ export function ReasoningProfile({ onStudent }: { onStudent: () => void }) {
       <div className="policy-layout">
         <Card className="policy-card">
           <SectionTitle
-            title="How you teach. How we guide."
-            subtitle="Set the reasoning habits your assistant should reinforce."
+            title="Teaching rules"
+            subtitle="Habits to reinforce in every tutoring conversation."
           />
           {[
             {
@@ -540,11 +543,10 @@ export function ReasoningProfile({ onStudent }: { onStudent: () => void }) {
             <div className="insight-icon">
               <ShieldCheck size={22} />
             </div>
-            <h2>A shared learning agreement.</h2>
+            <h2>Student experience</h2>
             <p>
-              Your saved profile applies across the student experience.
-              Assignment-specific restrictions can further limit the level of
-              assistance.
+              Your saved course default applies unless an assignment sets a
+              stricter limit.
             </p>
             <div className="preview-level">
               <small>SAVED COURSE DEFAULT</small>
@@ -670,7 +672,7 @@ export function AssignmentManager() {
                       <Badge>{a.type}</Badge>
                     </td>
                     <td>
-                      <Badge tone="purple">
+                      <Badge tone="blue">
                         {helpLevels[effectiveLevel(state.policy, a) - 1]}
                       </Badge>
                     </td>
@@ -1248,7 +1250,7 @@ export function InstructorCourses({
           <GraduationCap size={28} />
         </span>
         <div>
-          <Badge tone="purple">FALL SEMESTER · SIMULATED</Badge>
+          <Badge tone="blue">FALL SEMESTER · SIMULATED</Badge>
           <h2>Physics I</h2>
           <p>PHY 2048 · Dr. Chen — Physics Department</p>
           <div className="course-stats">
@@ -1293,7 +1295,7 @@ export function Students() {
       <Heading
         title="Students"
         subtitle="A demonstration roster for Physics I. All profiles are simulated."
-        action={<Badge tone="purple">218 enrolled · 5 sample profiles</Badge>}
+        action={<Badge tone="blue">218 enrolled · 5 sample profiles</Badge>}
       />
       <div className="toolbar">
         <div className="search">
@@ -1352,7 +1354,7 @@ export function Students() {
           title={selected + " · Sample profile"}
           onClose={() => setSelected("")}
         >
-          <Badge tone="purple">Simulated data</Badge>
+          <Badge tone="blue">Simulated data</Badge>
           <p>
             This profile demonstrates the roster workflow. Learning analytics
             are aggregated at course level; no private tutoring conversations or
