@@ -6,6 +6,13 @@ export function accountRole(
 export function accountStorageKey(userId: string | null) {
   return userId ? `kaizen-account:${userId}` : "kaizen-demo-v3";
 }
+export function canAccessInstructorWorkspace(
+  appMetadata: Record<string, unknown> | undefined,
+  signedIn: boolean,
+  projectDemo: boolean,
+) {
+  return signedIn && (projectDemo || accountRole(appMetadata) === "instructor");
+}
 export function demoRoleFromSearch(search: string, enabled: boolean): "student" | "instructor" | null {
   if (!enabled) return null;
   const role = new URLSearchParams(search).get("demo");

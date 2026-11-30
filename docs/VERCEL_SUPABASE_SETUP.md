@@ -11,6 +11,7 @@ Set these build environment variables in Production and Preview:
 - `VITE_SUPABASE_URL`: your project's API URL.
 - `VITE_SUPABASE_PUBLISHABLE_KEY`: the public publishable key. Never use a service-role or secret key in a `VITE_` variable.
 - `VITE_ENABLE_DEMO=false`: require account sign-in. Optional true enables a clearly separate sample-data demonstration.
+- `VITE_ENABLE_PROJECT_DEMO=true`: the current team demonstration setting. Every signed-in account can switch between Student and Instructor. Sign-in remains required when `VITE_ENABLE_DEMO=false`.
 
 Redeploy after changing a Vite environment variable, since it is embedded at build time.
 
@@ -31,7 +32,9 @@ New sign-ups are students. An administrator may set `app_metadata.role` to `inst
 
 ## Finding the instructor portal
 
-Both portals ship in the same `web/` application. After signing in, use **Instructor portal** in the top bar. Instructor accounts can switch between both workspaces; student accounts see an access explanation rather than silently missing navigation. Changing a profile name or editing browser storage does not grant instructor access.
+Both portals ship in the same `web/` application. After signing in, use **Instructor portal** in the top bar, then **Student portal** to return. For this project demo, `VITE_ENABLE_PROJECT_DEMO=true` allows all signed-in team members to demonstrate both workspaces regardless of their account role. The banner identifies this mode. Teaching settings, assignments, materials, and analytics remain per-account browser-local sample workflows. This UI capability does not assign a Supabase role, grant database permissions, or change backend authorization.
+
+For a future deployment with real instructor-only course data, set `VITE_ENABLE_PROJECT_DEMO=false` and redeploy. Instructor accounts can then switch between both workspaces; student accounts see an access explanation. Changing a profile name or editing browser storage does not grant an authenticated instructor role.
 
 The administrator must assign the exact account using trusted `app_metadata.role = "instructor"`, then the user must sign out and sign back in to refresh their session. Do not place an Admin API key in the browser or expose a self-service role upgrade.
 

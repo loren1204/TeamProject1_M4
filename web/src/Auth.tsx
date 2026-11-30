@@ -15,9 +15,10 @@ import {
   CheckCircle2,
   LogOut,
 } from "lucide-react";
-import { supabase, demoEnabled } from "./supabase";
+import { supabase, demoEnabled, projectDemoEnabled } from "./supabase";
 import {
   accountRole,
+  canAccessInstructorWorkspace,
   demoRoleFromSearch,
   accountStorageKey,
   validateNewPassword,
@@ -107,13 +108,14 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       : user?.email?.split("@")[0] || "Student";
   if ((user && !recovery) || demo) {
     const role = accountRole(user?.app_metadata);
+    const canTeach = demo || canAccessInstructorWorkspace(user?.app_metadata, !!user, projectDemoEnabled);
     return (
       <IdentityContext.Provider
         value={{
           user: demo ? null : user,
           demo,
           displayName: demo ? "Lorenna Solis" : displayName,
-          canTeach: demo || role === "instructor",
+          canTeach,
           signOut,
         }}
       >
@@ -122,7 +124,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           storageKey={accountStorageKey(demo ? null : user?.id || null)}
           initialRole={demo ? demoRole : role}
           requestedRole={demo ? demoRole : undefined}
-          allowInstructor={demo || role === "instructor"}
+          allowInstructor={canTeach}
         >
           {children}
         </Provider>
@@ -440,8 +442,9 @@ function AuthScreen({
             <div className="auth-instructor-note">
               <GraduationCap size={18} />
               <p>
-                Teaching a course? Sign in with your instructor account. Your
-                workspace administrator assigns instructor access.
+                {projectDemoEnabled
+                  ? "Project demo: every signed-in team member can switch between Student and Instructor using the button at the top of the workspace."
+                  : "Teaching a course? Sign in with your instructor account. Your workspace administrator assigns instructor access."}
               </p>
             </div>
           )}

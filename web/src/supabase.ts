@@ -15,4 +15,7 @@ export const supabase =
       })
     : null;
 export const demoEnabled = import.meta.env.VITE_ENABLE_DEMO === "true";
+// Signed-in project members can demonstrate both local/sample workspaces.
+// This flag never grants a Supabase role or bypasses backend authorization.
+export const projectDemoEnabled = import.meta.env.VITE_ENABLE_PROJECT_DEMO === "true";
 

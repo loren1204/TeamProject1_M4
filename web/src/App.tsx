@@ -1,6 +1,6 @@
 import {ReferenceLogo,ReferenceIcon,ReferenceNavIcon} from "./ReferenceAssets";
 import { useIdentity } from "./Auth";
-import { demoEnabled } from "./supabase";
+import { demoEnabled, projectDemoEnabled } from "./supabase";
 import React, { useState } from "react";
 import {
   LayoutDashboard,
@@ -341,7 +341,7 @@ export default function App() {
         </header>
         <div className="demo-strip">
           <span className="demo-dot" />
-          Interactive prototype<span className="strip-divider">·</span>Simulated
+          {projectDemoEnabled && !identity.demo ? "Project demo · Both workspaces available" : "Interactive prototype"}<span className="strip-divider">·</span>Simulated
           {identity.demo ? "profiles" : "course content"} and
           analytics. Tutor replies use NRP when configured. Settings persist in this browser.
         </div>
