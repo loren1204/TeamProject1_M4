@@ -4,7 +4,7 @@
 
 Kaizen is the product. Its Python agents are called the CourseGuide Planner and CourseGuide Tutor; earlier milestones called the project CourseGuide AI. The web chat labels its tutor Instruct.AI.
 
-Team InstructAI, CEN 4930 AI Agent Studio, Fall 2026: Lorenna Solis Rivera, Andriana Slisko, and Daniel Garciamoreno Ortiz.
+Team 1, CEN 4930 AI Agent Studio, Fall 2026: Lorenna Solis Rivera, Andriana Slisko, and Daniel Garciamoreno Ortiz.
 
 General-purpose AI can give students complete answers, obscuring the reasoning their courses are meant to build. Kaizen is a two-agent tutoring prototype that uses course help policies to guide students with bounded hints, similar examples, or direct concept explanations instead of completing graded work. It includes a browser workspace with student and instructor views.
 
